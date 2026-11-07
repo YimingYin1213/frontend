@@ -1422,12 +1422,10 @@ a:focus-visible
 /* Gentle page changes for the Safe Passage microsite.
 body.safe-passage-site.safe-passage-enter .page-content
   opacity: 0
-  transform: translateY(8px)
 
 body.safe-passage-site.safe-passage-enter.safe-passage-entered .page-content
   opacity: 1
-  transform: translateY(0)
-  transition: opacity .28s ease,transform .28s ease
+  transition: opacity .28s ease
 
 body.safe-passage-site.safe-passage-leave .page-content
   opacity: 0
@@ -2206,6 +2204,49 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc
     align-items: flex-start
     flex-direction: column
     padding: 18px 20px
+
+@media (max-width: 600px)
+  html
+    scroll-padding-top: 84px
+
+  .safe-passage-home #our-work,
+  .safe-passage-home #our-story,
+  .safe-passage-home #get-involved
+    scroll-margin-top: 84px
+
+  .safe-passage-site .impact-inner
+    grid-template-columns: minmax(0, 1fr)
+    gap: 0
+    padding: 26px 0
+
+  .safe-passage-site .impact-heading
+    grid-column: auto
+    padding-bottom: 12px
+
+  .safe-passage-site .impact-heading h2 br
+    display: initial
+
+  .safe-passage-site .impact-stat
+    display: grid
+    grid-template-columns: minmax(116px, .62fr) minmax(0, 1fr)
+    align-items: center
+    gap: 12px
+    min-width: 0
+    padding: 12px 0 12px 15px
+    border-top: 1px solid var(--line)
+    border-left: 1px solid var(--line)
+
+  .safe-passage-site .impact-stat strong
+    white-space: nowrap
+    font-size: clamp(27px, 8vw, 34px)
+
+  .safe-passage-site .impact-stat p
+    min-width: 0
+    margin: 0
+    font-size: 11px
+
+  .safe-passage-site .pillar-card
+    min-height: 0
 
 /* Homepage celebration panel; animation details are tuned in safe-passage-fireworks.js. */
 .fireworks-section
