@@ -14,13 +14,56 @@
 #   in _config.yml. It will appear in your document head meta (for Google search
 #   results) and in your feed.xml site description.
 
-title: Open Coding 
-description: "Class of 2026"
-owner_name: John Mortensen
-github_username: jm1021 
+title: Safe Passage Heals
+description: "Prototype website for Safe Passage Heals"
+owner_name: Yiming Yin, Noormsb, Luke-Sanders
+github_username: YimingYin1213, noormsb, Luke-Sanders
 github_repo: "portfolio" 
 baseurl: "" 
 future: true
+
+# Safe Passage site navigation is kept in YAML so pages can be rearranged
+# without editing the shared header template.
+safe_passage:
+  site_name: Safe Passage Heals
+  description: A safe beginning. A stronger tomorrow.
+  footer: Safe Passage Heals · A safe beginning. A stronger tomorrow.
+  # Homepage copy, palette, and animation pacing for the decorative canvas.
+  fireworks:
+    enabled: true
+    eyebrow: Every brave step matters
+    headline: Every new beginning deserves a little celebration.
+    message: Hope grows with every step forward.
+    colors:
+      - "#b990ff"
+      - "#ffffff"
+      - "#7b45d6"
+      - "#eadcff"
+    launch_interval_ms: 1150
+    burst_particles: 72
+    max_particles: 360
+  navigation:
+    - label: Home
+      url: /
+    - label: Our story
+      url: /#our-story
+    - label: Our work
+      url: /#our-work
+    - label: Programs
+      url: /#our-work
+    - label: Find support
+      url: /simulation/
+    - label: Share media
+      url: /media/
+    - label: Calendar
+      url: /student/calendar
+      class: safe-passage-login
+    - label: Get involved
+      url: /#get-involved
+      class: safe-passage-cta
+    - label: Log in
+      url: /login
+      class: safe-passage-login
 
 # Build settings
 # --------------

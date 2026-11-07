@@ -15,7 +15,7 @@
             {%- if titles_size > 0 -%}
             <nav class="site-nav">
                 <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-                <label for="nav-trigger">
+                <label for="nav-trigger" aria-label="Toggle navigation">
                     <span class="menu-icon">
                         <svg viewBox="0 0 18 15" width="18px" height="15px">
                             <path
@@ -25,33 +25,16 @@
                 </label>
 
                 <div class="trigger">
-                    {% if page.safe_passage_calendar %}
-                    <a class="page-link" href="{{ '/' | relative_url }}">Home</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-story">Our story</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-work">Our work</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-work">Programs</a>
-                    <a class="page-link" href="{{ '/simulation/' | relative_url }}">Find support</a>
-                    <a class="page-link" href="{{ '/media/' | relative_url }}">Share media</a>
-                    <a class="page-link safe-passage-cta" href="{{ '/' | relative_url }}#get-involved">Get involved</a>
-                    <a class="page-link safe-passage-login" href="{{ '/student/calendar' | relative_url }}" aria-current="page">Calendar</a>
-                    <a class="page-link safe-passage-login" href="{{ '/login' | relative_url }}">Log in</a>
-                    {% elsif page.safe_passage_auth %}
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-story">Our story</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-work">Our work</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-work">Programs</a>
-                    <a class="page-link" href="{{ '/simulation/' | relative_url }}">Find support</a>
-                    <a class="page-link" href="{{ '/media/' | relative_url }}">Share media</a>
-                    <a class="page-link safe-passage-cta" href="{{ '/' | relative_url }}#get-involved">Get involved</a>
-                    <a class="page-link safe-passage-login" href="{{ '/login' | relative_url }}" aria-current="page">Log in</a>
-                    {% elsif page.safe_passage %}
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-story">Our story</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-work">Our work</a>
-                    <a class="page-link" href="{{ '/' | relative_url }}#our-work">Programs</a>
-                    <a class="page-link" href="{{ '/simulation/' | relative_url }}">Find support</a>
-                    <a class="page-link" href="{{ '/media/' | relative_url }}">Share media</a>
-                    <a class="page-link" href="{{ '/student/calendar' | relative_url }}">Calendar</a>
-                    <a class="page-link safe-passage-cta" href="{{ '/' | relative_url }}#get-involved">Get involved</a>
-                    <a class="page-link safe-passage-login" href="{{ '/login' | relative_url }}">Log in</a>
+                    {% if page.safe_passage %}
+                    {% for item in site.safe_passage.navigation %}
+                    <a class="page-link {{ item.class }}" href="{{ item.url | relative_url }}"{% if page.safe_passage_calendar and item.label == 'Calendar' or page.safe_passage_auth and item.label == 'Log in' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+                    {% endfor %}
+                    <label class="safe-passage-theme-control" for="safePassageTheme">Theme
+                      <select id="safePassageTheme" aria-label="Choose site color theme">
+                        <option value="purple">Purple &amp; white</option>
+                        <option value="midnight">Black &amp; purple</option>
+                      </select>
+                    </label>
                     {% else %}
                     {%- for path in site.minima.nav_pages -%}
                     {%- assign my_page = site.pages | where: "path", path | first -%}

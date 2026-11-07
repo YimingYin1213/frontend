@@ -1,7 +1,7 @@
 ---
 title: Community Calendar
 permalink: /student/calendar
-layout: page
+layout: safe-passage
 active_tab: calendar
 safe_passage: true
 safe_passage_calendar: true

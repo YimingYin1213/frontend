@@ -1,14 +1,12 @@
 ---
-layout: page
+layout: safe-passage
 title: Share Media | Safe Passage Heals
 permalink: /media/
 safe_passage: true
 hide_title: true
 ---
 
-<!-- Media Submissions frontend (Luke Sanders, issue #14). Uses Yiming's Safe Passage
-     styles (safe_passage: true). No data here: media types, the pending list, and the
-     accept/reject result all come from the backend. -->
+<!-- Media types, pending submissions, and review results are loaded from the service. -->
 <main id="main-content" class="media-page section-wrap">
   <p class="eyebrow"><span aria-hidden="true">✳</span> Share with the community</p>
   <h1 class="media-title">Help us tell the story. <em>Share a photo, video, or article.</em></h1>

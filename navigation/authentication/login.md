@@ -1,5 +1,5 @@
 ---
-layout: page
+layout: safe-passage
 title: Login
 permalink: /login
 search_exclude: true
@@ -20,7 +20,7 @@ hide_title: true
             <form id="pythonForm" onsubmit="loginBoth(); return false;">
                 <div class="form-group"><label for="uid">Username</label><input type="text" id="uid" name="uid" placeholder="Enter your username" autocomplete="username" required></div>
                 <div class="form-group"><label for="password">Password</label><input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required></div>
-                <button type="submit" class="ocs__btn large pill safe-passage-submit">Sign in <span aria-hidden="true">→</span></button>
+                <button type="submit" class="safe-passage-submit">Sign in <span aria-hidden="true">→</span></button>
                 <p id="message" class="form-message" role="status" aria-live="polite"></p>
             </form>
             <div class="security-note"><span aria-hidden="true">✳</span>Your information is used to support your account and program experience.</div>
@@ -34,7 +34,7 @@ hide_title: true
                     <div class="form-group"><label for="signupEmail">Email</label><input type="email" id="signupEmail" name="signupEmail" placeholder="you@example.com" autocomplete="email" required></div>
                 </div>
                 <div class="form-group"><label for="signupPassword">Create password</label><input type="password" id="signupPassword" name="signupPassword" placeholder="Create a password" autocomplete="new-password" required></div>
-                <button type="submit" class="ocs__btn large pill safe-passage-submit">Create account <span aria-hidden="true">→</span></button>
+                <button type="submit" class="safe-passage-submit">Create account <span aria-hidden="true">→</span></button>
                 <p id="signupMessage" class="form-message signup-message" role="status" aria-live="polite"></p>
             </form>
         </section>

@@ -1,9 +1,10 @@
 ---
-layout: page
+layout: safe-passage
 title: Safe Passage Heals | A new beginning is possible
 description: Safe Passage Heals helps women and children break the cycle of domestic abuse through healing, shelter, and empowerment in Southern California.
 permalink: /
 safe_passage: true
+safe_passage_home: true
 hide_title: true
 ---
 
@@ -26,6 +27,23 @@ hide_title: true
       <span class="art-leaf art-leaf-one" aria-hidden="true"></span><span class="art-leaf art-leaf-two" aria-hidden="true"></span>
     </div>
   </section>
+
+  {% if site.safe_passage.fireworks.enabled %}
+  <section class="fireworks-section section-wrap" aria-labelledby="fireworks-title">
+    <canvas class="fireworks-canvas" id="safePassageFireworks" aria-hidden="true"
+      data-colors="{{ site.safe_passage.fireworks.colors | join: ',' | escape }}"
+      data-launch-interval="{{ site.safe_passage.fireworks.launch_interval_ms | default: 1400 }}"
+      data-burst-particles="{{ site.safe_passage.fireworks.burst_particles | default: 72 }}"
+      data-max-particles="{{ site.safe_passage.fireworks.max_particles | default: 360 }}"></canvas>
+    <div class="fireworks-copy">
+      <p class="fireworks-eyebrow">{{ site.safe_passage.fireworks.eyebrow | escape }}</p>
+      <h2 id="fireworks-title">{{ site.safe_passage.fireworks.headline | escape }}</h2>
+      <p>{{ site.safe_passage.fireworks.message | escape }}</p>
+    </div>
+    <span class="fireworks-spark fireworks-spark-one" aria-hidden="true">✦</span>
+    <span class="fireworks-spark fireworks-spark-two" aria-hidden="true">✧</span>
+  </section>
+  {% endif %}
 
   <section class="impact-band" aria-label="Our impact">
     <div class="section-wrap impact-inner">

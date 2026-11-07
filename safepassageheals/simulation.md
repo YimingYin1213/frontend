@@ -1,18 +1,16 @@
 ---
-layout: page
+layout: safe-passage
 title: Support Simulation | Safe Passage Heals
 permalink: /simulation/
 safe_passage: true
 hide_title: true
 ---
 
-<!-- Support Simulation frontend (issue #10). Uses Yiming's Safe Passage styles
-     (safe_passage: true). No data here: questions, hotline, and results come
-     from the backend. -->
+<!-- Simulation questions, hotline, and results are loaded from the service. -->
 <main id="main-content" class="sim-page section-wrap">
   <div class="sim-top">
     <p id="sim-hotline" class="sim-hotline"></p>
-    <a id="sim-exit" class="sim-exit" href="https://www.google.com" title="Leave this site now (or press Esc)">Quick exit</a>
+    <a id="sim-exit" class="sim-exit" href="{{ '/' | relative_url }}" title="Return to the Safe Passage home page (or press Esc)">Quick exit</a>
   </div>
 
   <p class="eyebrow"><span aria-hidden="true">✳</span> Support simulation</p>
@@ -28,7 +26,7 @@ hide_title: true
              padding: 12px 16px; margin-bottom: 32px; background: var(--pale); border: 1px solid var(--line); border-radius: 14px; }
   .sim-hotline { margin: 0; font-size: 13px; color: var(--muted); }
   .sim-exit { position: relative; z-index: 10; flex-shrink: 0; padding: 8px 16px; border-radius: 999px;
-              background: #b3261e; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
+              background: #6844a1; color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; }
   .sim-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 42px);
                letter-spacing: -1px; line-height: 1.15; margin: 0 0 12px; }
   .sim-title em { color: var(--purple); }
@@ -54,11 +52,10 @@ hide_title: true
   let scenarios = [];   // filled from GET /scenarios
   let picked = [];      // choice ids the person picks, in order
 
-  // Quick exit: replace() so the Back button doesn't return here.
-  // The button is a real link, so it still leaves even if this script fails.
+  // Quick exit returns to the Safe Passage home page without leaving the site.
   function quickExit(e) {
     if (e) e.preventDefault();
-    window.location.replace('https://www.google.com');
+    window.location.replace(document.getElementById('sim-exit').href);
   }
   document.getElementById('sim-exit').addEventListener('click', quickExit);
   // "true" = capture phase: runs before other site scripts can stop the key
