@@ -27,14 +27,8 @@
                 <div class="trigger">
                     {% if page.safe_passage %}
                     {% for item in site.safe_passage.navigation %}
-                    <a class="page-link {{ item.class }}" href="{{ item.url | relative_url }}"{% if page.safe_passage_calendar and item.label == 'Calendar' or page.safe_passage_auth and item.label == 'Log in' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+                    <a class="page-link {{ item.class }}" href="{{ item.url | relative_url }}"{% if page.safe_passage_home and item.label == 'Home' or page.safe_passage_calendar and item.label == 'Calendar' or page.safe_passage_auth and item.label == 'Log in' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
                     {% endfor %}
-                    <label class="safe-passage-theme-control" for="safePassageTheme">Theme
-                      <select id="safePassageTheme" aria-label="Choose site color theme">
-                        <option value="purple">Purple &amp; white</option>
-                        <option value="midnight">Black &amp; purple</option>
-                      </select>
-                    </label>
                     {% else %}
                     {%- for path in site.minima.nav_pages -%}
                     {%- assign my_page = site.pages | where: "path", path | first -%}

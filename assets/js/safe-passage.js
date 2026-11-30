@@ -1,19 +1,6 @@
 (function () {
-  const storageKey = 'safePassageTheme';
   const body = document.body;
-  const themePicker = document.getElementById('safePassageTheme');
-  let savedTheme = null;
-  try { savedTheme = localStorage.getItem(storageKey); } catch (_) { /* storage can be unavailable in private browsing */ }
-
-  function applyTheme(theme) {
-    const selected = theme === 'midnight' ? 'midnight' : 'purple';
-    body.dataset.theme = selected;
-    if (themePicker) themePicker.value = selected;
-    try { localStorage.setItem(storageKey, selected); } catch (_) { /* keep the current page theme for this visit */ }
-  }
-
-  applyTheme(savedTheme || 'purple');
-  themePicker?.addEventListener('change', () => applyTheme(themePicker.value));
+  body.dataset.theme = 'purple';
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

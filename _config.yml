@@ -49,8 +49,6 @@ safe_passage:
       url: /#our-story
     - label: Our work
       url: /#our-work
-    - label: Programs
-      url: /#our-work
     - label: Find support
       url: /simulation/
     - label: Share media
