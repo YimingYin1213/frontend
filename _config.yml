@@ -47,8 +47,8 @@ safe_passage:
       url: /
     - label: Our story
       url: /#our-story
-    - label: Our work
-      url: /#our-work
+    - label: Events
+      url: /#events
     - label: Find support
       url: /simulation/
     - label: Share media
@@ -56,8 +56,8 @@ safe_passage:
     - label: Calendar
       url: /student/calendar
       class: safe-passage-login
-    - label: Get involved
-      url: /#get-involved
+    - label: About Us
+      url: /#our-story
       class: safe-passage-cta
     - label: Log in
       url: /login

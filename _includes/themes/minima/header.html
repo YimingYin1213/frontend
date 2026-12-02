@@ -3,10 +3,14 @@
             {%- assign default_paths = site.pages | map: "path" -%}
             {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
             {%- assign titles_size = site.pages | map: 'title' | join: '' | size -%}
-            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{{ '/' | relative_url }}" data-value="{{ site.title | escape }}">
+            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{% if page.safe_passage_home %}#our-story{% elsif page.safe_passage_simulation %}{{ '/simulation/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" data-value="{{ site.title | escape }}"{% if page.safe_passage_home %} aria-label="Safe Passage Heals logo. Click to learn who we are."{% elsif page.safe_passage_simulation %} aria-label="Safe Passage Support simulation logo"{% endif %}>
                 {% if page.safe_passage %}
+                {% if page.safe_passage_home or page.safe_passage_simulation %}
+                <img id="landing-brand-mark" class="landing-brand-mark" src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="">
+                {% else %}
                 <img id="site-logo" src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="Safe Passage Heals logo">
-                <span class="safe-passage-brand-name"><strong>Safe Passage</strong><small>Heals</small></span>
+                {% endif %}
+                <span class="safe-passage-brand-name"><strong>Safe Passage</strong><small>{% if page.safe_passage_simulation %}Support simulation{% else %}Heals{% endif %}</small></span>
                 {% else %}
                 <img id="site-logo" src="{{ site.baseurl }}/images/logo.png" alt="Logo">
                 {% endif %}
@@ -29,6 +33,14 @@
                     {% for item in site.safe_passage.navigation %}
                     <a class="page-link {{ item.class }}" href="{{ item.url | relative_url }}"{% if page.safe_passage_home and item.label == 'Home' or page.safe_passage_calendar and item.label == 'Calendar' or page.safe_passage_auth and item.label == 'Log in' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
                     {% endfor %}
+                    {% if page.safe_passage_home %}
+                    <label class="safe-passage-theme-control" for="safe-passage-theme">Theme
+                        <select id="safe-passage-theme" aria-label="Choose color theme">
+                            <option value="light">Light</option>
+                            <option value="midnight">Dark</option>
+                        </select>
+                    </label>
+                    {% endif %}
                     {% else %}
                     {%- for path in site.minima.nav_pages -%}
                     {%- assign my_page = site.pages | where: "path", path | first -%}

@@ -1,6 +1,39 @@
 (function () {
   const body = document.body;
-  body.dataset.theme = 'purple';
+  const isSafePassage = body.classList.contains('safe-passage-site');
+  const themePicker = document.getElementById('safe-passage-theme');
+  let selectedTheme = 'purple';
+  if (isSafePassage) {
+    try {
+      selectedTheme = localStorage.getItem('safePassageTheme') || 'light';
+    } catch (_) {
+      selectedTheme = 'light';
+    }
+    if (selectedTheme !== 'light' && selectedTheme !== 'midnight') selectedTheme = 'light';
+  }
+  body.dataset.theme = selectedTheme;
+  if (themePicker) {
+    themePicker.value = selectedTheme;
+    themePicker.addEventListener('change', () => {
+      body.dataset.theme = themePicker.value;
+      try { localStorage.setItem('safePassageTheme', themePicker.value); } catch (_) { /* Storage may be disabled. */ }
+    });
+  }
+
+  const eventCards = document.querySelectorAll('.event-card');
+  if (eventCards.length) body.classList.add('events-ready');
+  if ('IntersectionObserver' in window) {
+    const eventObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.08 });
+    eventCards.forEach(card => eventObserver.observe(card));
+  } else {
+    eventCards.forEach(card => card.classList.add('is-visible'));
+  }
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 

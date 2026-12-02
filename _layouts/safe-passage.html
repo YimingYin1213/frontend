@@ -11,7 +11,23 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ '/assets/css/safe-passage.css' | relative_url }}">
   </head>
-  <body class="safe-passage-site{% if page.safe_passage_auth %} safe-passage-auth{% endif %}">
+  <body class="safe-passage-site{% if page.safe_passage_auth %} safe-passage-auth{% endif %}{% if page.safe_passage_home or page.safe_passage_simulation %} safe-passage-landing{% endif %}{% if page.safe_passage_simulation %} safe-passage-simulation{% endif %}{% if page.safe_passage_home %} intro-finished intro-already-played{% endif %}">
+    <script>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem('safePassageTheme');
+          if (savedTheme === 'light' || savedTheme === 'midnight') document.body.dataset.theme = savedTheme;
+        } catch (_) {}
+      })();
+    </script>
+    {% if page.safe_passage_simulation %}
+    <section class="welcome-sequence" aria-label="Support simulation introduction" aria-live="polite">
+      <div class="welcome-brand" aria-hidden="true">
+        <canvas class="welcome-logo" data-sprite="{{ '/images/sph/sph%20spritesheets/Safe%20passage%20heals%20logo.png' | relative_url }}"></canvas>
+        <p class="welcome-name"><span>Safe Passage</span><span>Support simulation</span></p>
+      </div>
+    </section>
+    {% endif %}
     {% include themes/minima/header.html %}
     <div class="page-content" aria-label="Content">{{ content }}</div>
     <footer class="safe-passage-footer">
@@ -21,6 +37,9 @@
     <script defer src="{{ '/assets/js/safe-passage.js' | relative_url }}"></script>
     {% if page.safe_passage_home and site.safe_passage.fireworks.enabled %}
     <script defer src="{{ '/assets/js/safe-passage-fireworks.js' | relative_url }}"></script>
+    {% endif %}
+    {% if page.safe_passage_simulation %}
+    <script defer src="{{ '/assets/js/sph-welcome-sequence.js' | relative_url }}"></script>
     {% endif %}
   </body>
 </html>
