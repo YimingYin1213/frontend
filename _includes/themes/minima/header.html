@@ -3,7 +3,7 @@
             {%- assign default_paths = site.pages | map: "path" -%}
             {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
             {%- assign titles_size = site.pages | map: 'title' | join: '' | size -%}
-            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{% if page.safe_passage_home %}#our-story{% elsif page.safe_passage_simulation %}{{ '/simulation/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" data-value="{{ site.title | escape }}"{% if page.safe_passage_home %} aria-label="Safe Passage Heals logo. Click to learn who we are."{% elsif page.safe_passage_simulation %} aria-label="Safe Passage Support simulation logo"{% endif %}>
+            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{% if page.safe_passage_home %}{{ '/about-us/#our-story' | relative_url }}{% elsif page.safe_passage_simulation %}{{ '/simulation/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" data-value="{{ site.title | escape }}"{% if page.safe_passage_home %} aria-label="Safe Passage Heals logo. Click to learn who we are."{% elsif page.safe_passage_simulation %} aria-label="Safe Passage Support simulation logo"{% endif %}>
                 {% if page.safe_passage %}
                 {% if page.safe_passage_home or page.safe_passage_simulation %}
                 <img id="landing-brand-mark" class="landing-brand-mark" src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="">
@@ -31,16 +31,27 @@
                 <div class="trigger">
                     {% if page.safe_passage %}
                     {% for item in site.safe_passage.navigation %}
-                    <a class="page-link {{ item.class }}" href="{{ item.url | relative_url }}"{% if page.safe_passage_home and item.label == 'Home' or page.safe_passage_calendar and item.label == 'Calendar' or page.safe_passage_auth and item.label == 'Log in' %} aria-current="page"{% endif %}>{{ item.label | escape }}</a>
+                    <details class="safe-passage-nav-dropdown{% if item.class contains 'safe-passage-cta' %} is-cta{% endif %}">
+                        <summary class="page-link {{ item.class }}">{{ item.label | escape }}<span class="nav-dropdown-caret" aria-hidden="true"></span></summary>
+                        <div class="safe-passage-dropdown-panel">
+                            <a class="safe-passage-dropdown-home" href="{{ item.url | relative_url }}">Open {{ item.label | escape }}</a>
+                            {% for child in item.dropdown %}
+                            <a href="{{ child.url | relative_url }}">{{ child.label | escape }}</a>
+                            {% endfor %}
+                        </div>
+                    </details>
                     {% endfor %}
-                    {% if page.safe_passage_home %}
-                    <label class="safe-passage-theme-control" for="safe-passage-theme">Theme
-                        <select id="safe-passage-theme" aria-label="Choose color theme">
-                            <option value="light">Light</option>
-                            <option value="midnight">Dark</option>
-                        </select>
-                    </label>
-                    {% endif %}
+                    <details class="safe-passage-nav-dropdown safe-passage-theme-dropdown">
+                        <summary class="page-link">Theme<span class="nav-dropdown-caret" aria-hidden="true"></span></summary>
+                        <div class="safe-passage-dropdown-panel safe-passage-theme-panel">
+                            <label class="safe-passage-theme-control" for="safe-passage-theme">Choose appearance
+                                <select id="safe-passage-theme" aria-label="Choose color theme">
+                                    <option value="light">Light</option>
+                                    <option value="midnight">Dark</option>
+                                </select>
+                            </label>
+                        </div>
+                    </details>
                     {% else %}
                     {%- for path in site.minima.nav_pages -%}
                     {%- assign my_page = site.pages | where: "path", path | first -%}

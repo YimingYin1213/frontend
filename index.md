@@ -32,7 +32,7 @@ hide_title: true
       </article>
     </div>
   </section>
-  <a class="scroll-cue about-us-cue" href="#our-story" aria-label="About Us">
+  <a class="scroll-cue about-us-cue" href="{{ '/about-us/' | relative_url }}" aria-label="About Us">
     <span>About Us</span><span class="scroll-cue-arrow" aria-hidden="true">→</span>
   </a>
   <section class="events-section" id="events" aria-labelledby="events-title">
@@ -47,52 +47,42 @@ hide_title: true
     <div class="events-grid">
       <article class="event-card">
         <div class="event-image"><img src="{{ '/images/sph/scars%20unseen.png' | relative_url }}" alt="Scars Unseen film event artwork" loading="lazy"></div>
-        <div class="event-copy">
-          <p class="event-date"><time datetime="2026-09-22">September 22, 2026</time></p>
-          <h3>Scars Unseen</h3>
+        <details class="event-copy">
+          <summary><span class="event-date"><time datetime="2026-09-22">September 22, 2026</time></span><span class="event-title">Scars Unseen</span><span class="event-details-cue">View event details <span aria-hidden="true">＋</span></span></summary>
           <p>For Domestic Violence Awareness Month, join filmmaker Trish Steele and SCARS UNSEEN participants for a special screening, followed by a filmmaker and participant Q&amp;A. October 9 at Cinema West Beach Cities, 7 PM.</p>
-          <span class="read-more-placeholder">Read more soon <span aria-hidden="true">→</span></span>
-        </div>
+        </details>
       </article>
 
       <article class="event-card">
         <div class="event-image"><img src="{{ '/images/sph/our%20song.gif' | relative_url }}" alt="Artwork for the Safe Passage theme song" loading="lazy"></div>
-        <div class="event-copy">
-          <p class="event-date"><time datetime="2026-08-11">August 11, 2026</time></p>
-          <h3>Our Song</h3>
+        <details class="event-copy">
+          <summary><span class="event-date"><time datetime="2026-08-11">August 11, 2026</time></span><span class="event-title">Our Song</span><span class="event-details-cue">View event details <span aria-hidden="true">＋</span></span></summary>
           <p>“A Safe Passage,” written by Sterling Williams, is a hopeful theme song about finding your voice and moving toward a new beginning.</p>
-          <span class="read-more-placeholder">Read more soon <span aria-hidden="true">→</span></span>
-        </div>
+        </details>
       </article>
 
       <article class="event-card">
         <div class="event-image"><img src="{{ '/images/sph/annual%20murph%20event.jpg' | relative_url }}" alt="Community fitness event for the Mike Bernstein MURPH" loading="lazy"></div>
-        <div class="event-copy">
-          <p class="event-date"><time datetime="2026-07-07">July 7, 2026</time></p>
-          <h3>Our Mike Bernstein MURPH Event</h3>
+        <details class="event-copy">
+          <summary><span class="event-date"><time datetime="2026-07-07">July 7, 2026</time></span><span class="event-title">Our Mike Bernstein MURPH Event</span><span class="event-details-cue">View event details <span aria-hidden="true">＋</span></span></summary>
           <p>The MURPH fundraiser brought people together to support Safe Passage Heals. Mike completed the challenge, and the community was invited to keep donating and guessing his time.</p>
-          <span class="read-more-placeholder">Read more soon <span aria-hidden="true">→</span></span>
-        </div>
+        </details>
       </article>
 
       <article class="event-card">
         <div class="event-image"><img src="{{ '/images/sph/insummit.jpg' | relative_url }}" alt="InSummit Arizona community gathering" loading="lazy"></div>
-        <div class="event-copy">
-          <p class="event-date"><time datetime="2026-05-26">May 26, 2026</time></p>
-          <h3>INSUMMIT – Arizona</h3>
+        <details class="event-copy">
+          <summary><span class="event-date"><time datetime="2026-05-26">May 26, 2026</time></span><span class="event-title">INSUMMIT – Arizona</span><span class="event-details-cue">View event details <span aria-hidden="true">＋</span></span></summary>
           <p>Thank you to everyone who joined us in Scottsdale. On May 20, the Safe Passage Heals team received a proclamation from the Mayor, presented by Councilwoman Maryann McAllen.</p>
-          <span class="read-more-placeholder">Read more soon <span aria-hidden="true">→</span></span>
-        </div>
+        </details>
       </article>
 
       <article class="event-card">
         <div class="event-image"><img src="{{ '/images/sph/Safe-Nights.jpg' | relative_url }}" alt="Safe Nights campaign artwork" loading="lazy"></div>
-        <div class="event-copy">
-          <p class="event-date"><time datetime="2026-05-06">May 6, 2026</time></p>
-          <h3>Safe Nights Campaign</h3>
+        <details class="event-copy">
+          <summary><span class="event-date"><time datetime="2026-05-06">May 6, 2026</time></span><span class="event-title">Safe Nights Campaign</span><span class="event-details-cue">View event details <span aria-hidden="true">＋</span></span></summary>
           <p>In partnership with Safe Passage Heals, the Safe Nights campaign supports a future where everyone can feel safe, supported, and protected at any time of day.</p>
-          <span class="read-more-placeholder">Read more soon <span aria-hidden="true">→</span></span>
-        </div>
+        </details>
       </article>
     </div>
   </section>

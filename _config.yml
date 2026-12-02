@@ -45,23 +45,64 @@ safe_passage:
   navigation:
     - label: Home
       url: /
-    - label: Our story
-      url: /#our-story
+      dropdown:
+        - label: Four pillars of change
+          url: /#our-story
+        - label: Events & stories
+          url: /#events
     - label: Events
       url: /#events
+      dropdown:
+        - label: Events & stories
+          url: /#events
+        - label: Community calendar
+          url: /student/calendar
+        - label: Event archive
+          url: https://safepassageheals.org/blog/
     - label: Find support
       url: /simulation/
+      dropdown:
+        - label: Support simulation
+          url: /simulation/
+        - label: National Domestic Violence Hotline
+          url: https://www.thehotline.org/
+        - label: Contact Safe Passage Heals
+          url: mailto:contact@safepassageheals.org
     - label: Share media
       url: /media/
+      dropdown:
+        - label: Share a story or media
+          url: /media/
+        - label: Instagram
+          url: https://www.instagram.com/safepassageheals/
     - label: Calendar
       url: /student/calendar
       class: safe-passage-login
+      dropdown:
+        - label: Community calendar
+          url: /student/calendar
+        - label: Events & stories
+          url: /#events
     - label: About Us
-      url: /#our-story
+      url: /about-us/
       class: safe-passage-cta
+      dropdown:
+        - label: Our Story
+          url: /about-us/#our-story
+        - label: Our Services
+          url: https://safepassageheals.org/our-services/
+        - label: Board & Staff
+          url: /about-us/#founders-title
+        - label: Contact
+          url: mailto:contact@safepassageheals.org
     - label: Log in
       url: /login
       class: safe-passage-login
+      dropdown:
+        - label: Log in
+          url: /login
+        - label: Student calendar
+          url: /student/calendar
 
 # Build settings
 # --------------

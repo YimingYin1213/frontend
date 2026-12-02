@@ -1,4 +1,223 @@
 /* Homepage story and event grid overrides. */
+.sp-about-page
+  padding-top: 56px
+  padding-bottom: 42px
+
+.ocs-about-hero
+  max-width: 940px
+  margin: 0 auto 34px
+  padding: clamp(28px, 6vw, 72px)
+  border: 1px solid var(--line)
+  border-radius: 28px
+  background: var(--pale)
+
+.ocs-about-hero h1,
+.ocs-about-heading h2,
+.ocs-impact-panel h2,
+.ocs-advisory-panel h2
+  margin: 0 0 20px
+  color: var(--ink)
+  font: 500 clamp(32px, 5vw, 58px)/1.12 var(--serif)
+  letter-spacing: -1.4px
+
+.ocs-about-hero h1 strong,
+.ocs-about-heading h2 strong,
+.ocs-impact-panel h2 strong,
+.ocs-advisory-panel h2 strong
+  color: var(--purple)
+  font-weight: 700
+
+.ocs-about-hero > p:not(.eyebrow),
+.ocs-impact-panel > p:not(.eyebrow)
+  max-width: 780px
+  margin: 0 0 16px
+  color: var(--muted)
+  font-size: 16px
+  line-height: 1.85
+
+.ocs-impact-panel
+  margin: 0 0 86px
+  padding: clamp(28px, 5vw, 58px)
+  border-left: 5px solid var(--purple)
+  border-radius: 0 22px 22px 0
+  background: var(--lavender)
+
+.ocs-impact-panel h2
+  max-width: 780px
+  font-size: clamp(27px, 4vw, 42px)
+
+.ocs-about-section
+  margin: 0 0 86px
+
+.ocs-about-heading
+  margin: 0 0 28px
+
+.ocs-about-heading h2,
+.ocs-advisory-panel h2
+  margin-bottom: 0
+  font-size: clamp(32px, 4vw, 48px)
+
+.ocs-profile-grid
+  display: grid
+  gap: 24px
+
+.ocs-founder-grid
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  align-items: stretch
+
+.ocs-profile-card,
+.ocs-director-card
+  min-width: 0
+  overflow: hidden
+  border: 1px solid var(--line)
+  border-radius: 22px
+  background: var(--white)
+  box-shadow: 0 14px 35px rgba(57, 35, 80, .07)
+
+.ocs-profile-card > img
+  display: block
+  width: 100%
+  height: 290px
+  object-fit: cover
+  object-position: center 30%
+  background: var(--lavender)
+
+.ocs-profile-copy
+  padding: 24px
+
+.ocs-profile-role
+  margin: 0 0 8px
+  color: var(--purple)
+  font-size: 10px
+  font-weight: 700
+  letter-spacing: .14em
+  line-height: 1.5
+  text-transform: uppercase
+
+.ocs-profile-copy h3,
+.ocs-director-card h3
+  margin: 0 0 14px
+  color: var(--ink)
+  font: 700 23px/1.25 var(--serif)
+
+.ocs-profile-copy > p:not(.ocs-profile-role),
+.ocs-director-card > p
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.75
+
+.ocs-profile-copy a,
+.ocs-social-links a,
+.ocs-about-links > div > a,
+.ocs-copyright a
+  color: var(--purple)
+  font-weight: 600
+  text-decoration-thickness: 1px
+  text-underline-offset: 3px
+
+.ocs-director-grid
+  grid-template-columns: repeat(4, minmax(0, 1fr))
+
+.ocs-director-card
+  padding: 16px 16px 20px
+
+.ocs-director-card > img
+  display: block
+  width: 100%
+  aspect-ratio: 1
+  margin-bottom: 18px
+  border-radius: 14px
+  object-fit: cover
+  background: var(--lavender)
+
+.ocs-director-card h3
+  font-size: 18px
+
+.ocs-director-card > p
+  margin-bottom: 0
+
+.ocs-advisory-panel
+  margin-bottom: 64px
+  padding: clamp(28px, 5vw, 54px)
+  border-radius: 24px
+  background: var(--pale)
+
+.ocs-about-links
+  display: grid
+  grid-template-columns: minmax(260px, 2fr) repeat(3, minmax(130px, 1fr))
+  gap: 30px
+  padding: 36px 0
+  border-top: 1px solid var(--line)
+  border-bottom: 1px solid var(--line)
+
+.ocs-about-links h3
+  margin: 0 0 14px
+  color: var(--ink)
+  font-size: 13px
+
+.ocs-about-links > div > a
+  display: block
+  margin: 8px 0
+  font-size: 12px
+
+.ocs-about-links p
+  color: var(--muted)
+  font-size: 12px
+  line-height: 1.7
+
+.ocs-about-brand > img
+  width: 58px
+  height: 58px
+  object-fit: contain
+
+.ocs-social-links
+  display: flex
+  flex-wrap: wrap
+  gap: 8px 14px
+
+.ocs-social-links a
+  font-size: 11px
+
+.ocs-copyright
+  margin: 22px 0 0
+  color: var(--muted)
+  font-size: 11px
+  text-align: center
+
+body.safe-passage-site[data-theme="midnight"] .ocs-profile-card,
+body.safe-passage-site[data-theme="midnight"] .ocs-director-card
+  border-color: var(--line)
+  background: #17131d
+
+body.safe-passage-site[data-theme="midnight"] .ocs-about-hero,
+body.safe-passage-site[data-theme="midnight"] .ocs-advisory-panel
+  background: #131018
+
+body.safe-passage-site[data-theme="midnight"] .ocs-profile-copy h3,
+body.safe-passage-site[data-theme="midnight"] .ocs-director-card h3,
+body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
+  color: var(--ink)
+
+@media (max-width: 900px)
+  .ocs-founder-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  .ocs-director-grid
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  .ocs-about-links
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+
+@media (max-width: 560px)
+  .sp-about-page
+    padding-top: 30px
+  .ocs-founder-grid,
+  .ocs-director-grid,
+  .ocs-about-links
+    grid-template-columns: minmax(0, 1fr)
+  .ocs-profile-card > img
+    height: 250px
+  .ocs-about-section
+    margin-bottom: 56px
+
 .safe-passage-landing .our-story-section
   width: min(100%, 1440px)
   margin: 0 auto
@@ -9,6 +228,224 @@
   text-align: center
   opacity: var(--story-opacity, 1)
   transition: opacity .12s linear
+
+.safe-passage-landing .our-story-section,
+.safe-passage-landing .events-section
+  background: transparent
+
+.safe-passage-home
+  position: relative
+  isolation: isolate
+
+.safe-passage-home::before,
+.safe-passage-home::after
+  position: absolute
+  z-index: -1
+  left: 0
+  width: min(22vw, 320px)
+  height: min(22vw, 320px)
+  content: ""
+  pointer-events: none
+  background: radial-gradient(ellipse at 28% 28%, rgba(132, 83, 190, .20), rgba(132, 83, 190, .08) 48%, transparent 74%)
+
+.safe-passage-home::before
+  top: 1.5rem
+  border-radius: 18% 82% 68% 32% / 20% 35% 65% 80%
+  transform: rotate(-14deg)
+
+.safe-passage-home::after
+  bottom: 1.5rem
+  border-radius: 72% 28% 35% 65% / 55% 30% 70% 45%
+  transform: rotate(18deg)
+
+.safe-passage-site .site-nav .trigger
+  gap: 12px
+
+.safe-passage-landing .site-header.is-compact,
+.safe-passage-landing.intro-already-played .site-header
+  overflow: visible
+
+.safe-passage-nav-dropdown
+  position: relative
+  z-index: 30
+
+.safe-passage-site .site-nav .safe-passage-nav-dropdown > summary.page-link
+  display: inline-flex
+  align-items: center
+  gap: 7px
+  min-height: 44px
+  padding: 10px 13px
+  border: 1px solid transparent
+  border-radius: 10px
+  font-size: 14px
+  cursor: pointer
+  list-style: none
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease
+
+.safe-passage-site .site-nav .safe-passage-nav-dropdown > summary.page-link:hover,
+.safe-passage-site .site-nav .safe-passage-nav-dropdown > summary.page-link:focus-visible,
+.safe-passage-site .site-nav .safe-passage-nav-dropdown[open] > summary.page-link
+  border-color: rgba(104, 68, 161, .52)
+  background: rgba(104, 68, 161, .07)
+  color: var(--purple)
+
+body.safe-passage-site[data-theme="midnight"] .site-nav .safe-passage-nav-dropdown > summary.page-link:hover,
+body.safe-passage-site[data-theme="midnight"] .site-nav .safe-passage-nav-dropdown > summary.page-link:focus-visible,
+body.safe-passage-site[data-theme="midnight"] .site-nav .safe-passage-nav-dropdown[open] > summary.page-link
+  border-color: rgba(197, 165, 242, .6)
+  background: rgba(197, 165, 242, .10)
+  color: #e5d4fa
+
+.safe-passage-nav-dropdown > summary::-webkit-details-marker
+  display: none
+
+.nav-dropdown-caret
+  width: 7px
+  height: 7px
+  border-right: 1.5px solid currentColor
+  border-bottom: 1.5px solid currentColor
+  transform: translateY(-2px) rotate(45deg)
+  transition: transform .18s ease
+
+.safe-passage-nav-dropdown[open] > summary .nav-dropdown-caret
+  transform: translateY(2px) rotate(225deg)
+
+.safe-passage-dropdown-panel
+  position: absolute
+  z-index: 1500
+  top: calc(100% + 10px)
+  left: 0
+  display: none
+  width: max-content
+  min-width: 220px
+  max-width: min(300px, calc(100vw - 32px))
+  padding: 9px
+  border: 1px solid var(--line)
+  border-radius: 14px
+  background: var(--white)
+  box-shadow: 0 16px 40px rgba(48, 37, 67, .2)
+
+.safe-passage-nav-dropdown[open] > .safe-passage-dropdown-panel
+  display: grid
+  gap: 3px
+
+.safe-passage-dropdown-panel a
+  display: block
+  padding: 10px 12px
+  border-radius: 8px
+  color: var(--ink)
+  font-size: 12px
+  font-weight: 600
+  line-height: 1.4
+  text-decoration: none
+
+.safe-passage-dropdown-panel a:hover,
+.safe-passage-dropdown-panel a:focus-visible
+  background: var(--pale)
+  color: var(--purple)
+
+.safe-passage-dropdown-panel .safe-passage-dropdown-home
+  border-bottom: 1px solid var(--line)
+  border-radius: 7px 7px 0 0
+  color: var(--purple)
+
+.safe-passage-theme-panel
+  right: 0
+  left: auto
+  width: 225px
+
+.safe-passage-theme-panel .safe-passage-theme-control
+  display: grid
+  gap: 7px
+  padding: 8px
+  color: var(--ink)
+  font-size: 12px
+  font-weight: 600
+
+.safe-passage-theme-control select
+  width: 100%
+  padding: 8px 10px
+  border: 1px solid var(--line)
+  border-radius: 8px
+  background: var(--white)
+  color: var(--ink)
+  font: inherit
+
+body.safe-passage-site[data-theme="midnight"] .safe-passage-dropdown-panel
+  border-color: var(--line)
+  background: #17131d
+
+body.safe-passage-site[data-theme="midnight"] .safe-passage-dropdown-panel a:hover,
+body.safe-passage-site[data-theme="midnight"] .safe-passage-dropdown-panel a:focus-visible
+  background: #211a2b
+
+.event-copy > summary
+  cursor: pointer
+  list-style: none
+
+.event-copy > summary::-webkit-details-marker
+  display: none
+
+.event-copy > summary h3
+  margin-bottom: 14px
+
+.event-copy > summary .event-date
+  display: block
+
+.event-copy > summary .event-title
+  display: block
+  margin: 0 0 14px
+  color: var(--landing-ink, var(--ink))
+  font: 500 clamp(28px, 3.5vw, 44px)/1.13 var(--serif)
+
+.safe-passage-landing .event-copy > summary .event-title
+  color: var(--landing-ink)
+
+.event-details-cue
+  display: inline-flex
+  align-items: center
+  gap: 8px
+  color: var(--landing-accent, var(--purple))
+  font-size: 12px
+  font-weight: 700
+
+.event-details-cue > span
+  display: grid
+  width: 22px
+  height: 22px
+  place-items: center
+  border: 1px solid currentColor
+  border-radius: 50%
+  font-size: 16px
+  line-height: 1
+
+.event-copy[open] .event-details-cue > span
+  transform: rotate(45deg)
+
+@media (max-width: 1100px)
+  .safe-passage-site .site-nav .trigger
+    align-items: stretch
+  .safe-passage-site .safe-passage-nav-dropdown
+    width: 100%
+  .safe-passage-site .site-nav .safe-passage-nav-dropdown > summary.page-link
+    display: flex
+    justify-content: space-between
+    width: 100%
+    min-height: 46px
+    padding: 10px 12px
+  .safe-passage-site .safe-passage-dropdown-panel
+    position: static
+    width: 100%
+    max-width: none
+    margin: 0 0 8px
+    box-shadow: none
+  .safe-passage-site .safe-passage-theme-panel
+    width: 100%
+
+@media (prefers-reduced-motion: reduce)
+  .nav-dropdown-caret,
+  .event-details-cue > span
+    transition: none
 
 .safe-passage-landing .site-header > .wrapper
   position: relative
