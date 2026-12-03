@@ -3,7 +3,7 @@
             {%- assign default_paths = site.pages | map: "path" -%}
             {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
             {%- assign titles_size = site.pages | map: 'title' | join: '' | size -%}
-            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{% if page.safe_passage_home %}{{ '/about-us/#our-story' | relative_url }}{% elsif page.safe_passage_simulation %}{{ '/simulation/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" data-value="{{ site.title | escape }}"{% if page.safe_passage_home %} aria-label="Safe Passage Heals logo. Click to learn who we are."{% elsif page.safe_passage_simulation %} aria-label="Safe Passage Support simulation logo"{% endif %}>
+            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{% if page.safe_passage_home %}{{ '/about/#our-story' | relative_url }}{% elsif page.safe_passage_simulation %}{{ '/simulation/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" data-value="{{ site.title | escape }}"{% if page.safe_passage_home %} aria-label="Safe Passage Heals logo. Click to learn who we are."{% elsif page.safe_passage_simulation %} aria-label="Safe Passage Support simulation logo"{% endif %}>
                 {% if page.safe_passage %}
                 {% if page.safe_passage_home or page.safe_passage_simulation %}
                 <img id="landing-brand-mark" class="landing-brand-mark" src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="">

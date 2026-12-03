@@ -84,15 +84,15 @@ safe_passage:
         - label: Events & stories
           url: /#events
     - label: About Us
-      url: /about-us/
+      url: /about/
       class: safe-passage-cta
       dropdown:
         - label: Our Story
-          url: /about-us/#our-story
+          url: /about/#our-story
         - label: Our Services
           url: https://safepassageheals.org/our-services/
         - label: Board & Staff
-          url: /about-us/#founders-title
+          url: /about/#founders-title
         - label: Contact
           url: mailto:contact@safepassageheals.org
     - label: Log in

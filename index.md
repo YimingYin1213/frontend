@@ -32,7 +32,7 @@ hide_title: true
       </article>
     </div>
   </section>
-  <a class="scroll-cue about-us-cue" href="{{ '/about-us/' | relative_url }}" aria-label="About Us">
+  <a class="scroll-cue about-us-cue" href="{{ '/about/' | relative_url }}" aria-label="About Us">
     <span>About Us</span><span class="scroll-cue-arrow" aria-hidden="true">→</span>
   </a>
   <section class="events-section" id="events" aria-labelledby="events-title">

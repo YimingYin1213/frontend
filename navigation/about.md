@@ -1,138 +1,114 @@
 ---
-layout: post
-title: About
+layout: safe-passage
+title: About Us | Safe Passage Heals
+description: Learn about Safe Passage Heals, its founders, directors, and mission.
 permalink: /about/
-comments: true
+safe_passage: true
+safe_passage_about: true
+hide_title: true
 ---
 
-## As a conversation Starter
+<main id="main-content" class="sp-about-page section-wrap">
+  <section class="ocs-about-hero" id="our-story" aria-labelledby="about-title">
+    <p class="eyebrow">Who we are</p>
+    <h1 id="about-title">From a small ministry to <strong>2,000+ lives changed.</strong></h1>
+    <p>Founded in 2000, Safe Passage Heals is a nonprofit serving Southern California. Our mission is to break the cycle of domestic abuse by healing and empowering women and children, enabling them to live new, safe, and productive lives.</p>
+    <p>Since its creation, more than 2,000 women and children have come to Safe Passage Heals for counseling and shelter. Founded by domestic violence survivor Trish Steele, the organization began as a small ministry out of her home and grew into Safe Passage Heals, serving many people over the years.</p>
+  </section>
 
-Here are some places I have lived.
+  <section class="ocs-impact-panel" aria-labelledby="impact-title">
+    <p class="eyebrow">A new beginning</p>
+    <h2 id="impact-title">Building safety, stability, and opportunity.</h2>
+    <p>Our clients have a 95% success rate in breaking the cycle of domestic violence and creating a new life for themselves and their children. After completing our six-month program, “Stepping Stones to a New Life,” graduates find steady employment, secure housing, and enter fields such as nursing, social work, and cosmetology.</p>
+  </section>
 
-<comment>
-Flags are made using Wikipedia images
-</comment>
+  <section class="ocs-about-section" aria-labelledby="founders-title">
+    <div class="ocs-about-heading">
+      <p class="eyebrow">The people behind our work</p>
+      <h2 id="founders-title">Our <strong>leadership.</strong></h2>
+    </div>
+    <div class="ocs-profile-grid ocs-founder-grid">
+      <article class="ocs-profile-card">
+        <img src="{{ '/images/sph/trish.webp' | relative_url }}" alt="Trish Steele" loading="lazy">
+        <div class="ocs-profile-copy">
+          <p class="ocs-profile-role">Founder of WCIG / Safe Passage</p>
+          <h3>Trish Steele</h3>
+          <p>Trish has achieved many goals in her life, including working as a make-up artist for television, modeling with Fontain Agency, and winning the Ms. California Gold Coast Pageant in 1987. She hosted her own cable talk show for five years, interviewing women who shared their stories of victory over abuse. She has also written her life story, compiled in a book entitled <em>The Compelling Life Changing Stories of 12 Women</em>.</p>
+        </div>
+      </article>
 
-<style>
-    /* Style looks pretty compact, 
-       - grid-container and grid-item are referenced the code 
-    */
-    .grid-container {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Dynamic columns */
-        gap: 10px;
-    }
-    .grid-item {
-        text-align: center;
-    }
-    .grid-item img {
-        width: 100%;
-        height: 100px; /* Fixed height for uniformity */
-        object-fit: contain; /* Ensure the image fits within the fixed height */
-    }
-    .grid-item p {
-        margin: 5px 0; /* Add some margin for spacing */
-    }
+      <article class="ocs-profile-card">
+        <img src="{{ '/images/sph/anna.webp' | relative_url }}" alt="Anna Stein" loading="lazy">
+        <div class="ocs-profile-copy">
+          <p class="ocs-profile-role">Executive Secretary</p>
+          <h3>Anna Stein</h3>
+          <p>Anna Stein is the National Sales Director for C F Kent, a custom contract furniture manufacturer headquartered in Los Angeles, where she builds strategic, mutually beneficial partnerships within the hospitality industry. With a background in public relations from Syracuse University, Anna brings a thoughtful, relationship-driven approach to business development. She is also deeply committed to advocacy and community service, serving on the Safe Passage board for over 10 years.</p>
+        </div>
+      </article>
 
-    .image-gallery {
-        display: flex;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        gap: 10px;
-        }
+      <article class="ocs-profile-card">
+        <img src="{{ '/images/sph/mike.webp' | relative_url }}" alt="Mike Bernstein" loading="lazy">
+        <div class="ocs-profile-copy">
+          <p class="ocs-profile-role">Chief Financial Officer</p>
+          <h3>Mike Bernstein</h3>
+          <p>Mike holds a BS in Mechanical Engineering from UC Santa Barbara, an MBA with an accounting emphasis from UC Irvine, and is an Enrolled Agent authorized to practice before the IRS.</p>
+          <p>He began his career managing a production department at a large paper company and later became a financial analyst for one of its divisions.</p>
+          <p><a href="mailto:Mike@BernsteinFinancial.com">More about Mike <span aria-hidden="true">→</span></a></p>
+          <p><a href="mailto:Mike@BernsteinFinancial.com">Mike@BernsteinFinancial.com</a><br><a href="tel:8189978622">818-997-8622</a></p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-    .image-gallery img {
-        max-height: 150px;
-        object-fit: cover;
-        border-radius: 5px;
-    }
-</style>
+  <section class="ocs-about-section" aria-labelledby="directors-title">
+    <div class="ocs-about-heading">
+      <p class="eyebrow">Community leadership</p>
+      <h2 id="directors-title">Our <strong>directors.</strong></h2>
+    </div>
+    <div class="ocs-profile-grid ocs-director-grid">
+      <article class="ocs-director-card">
+        <img src="https://safepassageheals.org/wp-content/themes/safe-passage/assets/img/luisa.webp" alt="Luisa Diaz Brown" loading="lazy">
+        <h3>Luisa Diaz Brown</h3><p>Author, producer, TV host, Founder of Luisa Diaz Foundation and MAG GALA.</p>
+      </article>
+      <article class="ocs-director-card">
+        <img src="https://safepassageheals.org/wp-content/themes/safe-passage/assets/img/kathleen.webp" alt="Kathleen O’Donnell Dew" loading="lazy">
+        <h3>Kathleen O’Donnell Dew</h3><p>Director and counselor.</p>
+      </article>
+      <article class="ocs-director-card">
+        <img src="https://safepassageheals.org/wp-content/themes/safe-passage/assets/img/stefanie.webp" alt="Dr. Stefanie" loading="lazy">
+        <h3>Dr. Stefanie</h3><p>Plastic and reconstructive surgeon, FACS/ACN.</p>
+      </article>
+      <article class="ocs-director-card">
+        <img src="https://safepassageheals.org/wp-content/themes/safe-passage/assets/img/sterling.webp" alt="Sterling Williams" loading="lazy">
+        <h3>Sterling Williams</h3><p>Web designer, graphic artist, and brand creator · The Web Stylist™.</p>
+      </article>
+      <article class="ocs-director-card">
+        <img src="https://safepassageheals.org/wp-content/themes/safe-passage/assets/img/tikesha.webp" alt="Tikesha Hearn-McNulty" loading="lazy">
+        <h3>Tikesha Hearn-McNulty</h3><p>President and CEO of the nonprofit organization Hope in Hearts. Forgiveness Coach and Author.</p>
+      </article>
+    </div>
+  </section>
 
-<!-- This grid_container class is used by CSS styling and the id is used by JavaScript connection -->
-<div class="grid-container" id="grid_container">
-    <!-- content will be added here by JavaScript -->
-</div>
+  <section class="ocs-advisory-panel" aria-labelledby="advisory-title">
+    <p class="eyebrow">Advisory board</p>
+    <h2 id="advisory-title">Guided by <strong>experience.</strong></h2>
+  </section>
 
-<script>
-    // 1. Make a connection to the HTML container defined in the HTML div
-    var container = document.getElementById("grid_container"); // This container connects to the HTML div
-
-    // 2. Define a JavaScript object for our http source and our data rows for the Living in the World grid
-    var http_source = "https://upload.wikimedia.org/wikipedia/commons/";
-    var living_in_the_world = [
-        {"flag": "0/01/Flag_of_California.svg", "greeting": "Hey", "description": "California - forever"},
-        {"flag": "b/b9/Flag_of_Oregon.svg", "greeting": "Hi", "description": "Oregon - 9 years"},
-        {"flag": "b/be/Flag_of_England.svg", "greeting": "Alright mate", "description": "England - 2 years"},
-        {"flag": "e/ef/Flag_of_Hawaii.svg", "greeting": "Aloha", "description": "Hawaii - 2 years"},
-    ];
-
-    // 3a. Consider how to update style count for size of container
-    // The grid-template-columns has been defined as dynamic with auto-fill and minmax
-
-    // 3b. Build grid items inside of our container for each row of data
-    for (const location of living_in_the_world) {
-        // Create a "div" with "class grid-item" for each row
-        var gridItem = document.createElement("div");
-        gridItem.className = "grid-item";  // This class name connects the gridItem to the CSS style elements
-        // Add "img" HTML tag for the flag
-        var img = document.createElement("img");
-        img.src = http_source + location.flag; // concatenate the source and flag
-        img.alt = location.flag + " Flag"; // add alt text for accessibility
-
-        // Add "p" HTML tag for the description
-        var description = document.createElement("p");
-        description.textContent = location.description; // extract the description
-
-        // Add "p" HTML tag for the greeting
-        var greeting = document.createElement("p");
-        greeting.textContent = location.greeting;  // extract the greeting
-
-        // Append img and p HTML tags to the grid item DIV
-        gridItem.appendChild(img);
-        gridItem.appendChild(description);
-        gridItem.appendChild(greeting);
-
-        // Append the grid item DIV to the container DIV
-        container.appendChild(gridItem);
-    }
-</script>
-
-### Journey through Life
-
-Here is what I did at those places
-
-- 🏫 Lots of Elementary Schools in Tucson, LA, Honolulu, and Glendale (CA)
-- 🏫 Middle and High School in Glendale (CA), Hoover High graduated '77
-- 🎓 Glendale CA Community College, UCLA Extension, LA Wilshire Computer Tech School '77 to '79
-- ⛪ England, London Missionary for Church of Jesus Christ of Latter-day Saints '79 to '81
-- 💼 Culver City, Glendale CA founder at Ashton-Tate, original PC's dBase 2 and 3 '82 to '87
-- 🎓 Eugene Oregon Undergraduate CompSci Degree at University of Oregon (Go Ducks!) '89 to '91
-- 💼 Eugene Oregon, founder and owner @ Microniche `88, Point Control CAD CAM developer '91 to '96
-- 🏢 San Diego CA Qualcomm, Satellite Comm and 1st Mobile OS (BREW) '96 to '19
-- 👨‍🏫 San Diego CA Teacher of Computer Science @ Del Norte High School San Diego '19 to present
-
-### Culture, Family, and Fun
-
-Everything for me, as for many others, revolves around family and faith.
-
-- My mother told me that I was Danish, English. and Irish, here is my researched [family tree]({{site.baseurl}}/images/about/familytree.png)
-- My family is pretty big as I have been married twice, my 1st wife passed away.  We have had 5 kids, 4 adopted by me, 1 biological.  Plus, there are three grandkids.  My name to my grandkids is Abuilito.
-- The gallery of pics has some of my family, fun, culture and faith memories.
-
-<comment>
-Gallery of Pics, scroll to the right for more ...
-</comment>
-<div class="image-gallery">
-  <img src="{{site.baseurl}}/images/about/missionary.jpg" alt="Image 1">
-  <img src="{{site.baseurl}}/images/about/john_tamara.jpg" alt="Image 2">
-  <img src="{{site.baseurl}}/images/about/tamara_fam.jpg" alt="Image 3">
-  <img src="{{site.baseurl}}/images/about/surf.jpg" alt="Image 4">
-  <img src="{{site.baseurl}}/images/about/john_lora.jpg" alt="Image 5">
-  <img src="{{site.baseurl}}/images/about/lora_fam.jpg" alt="Image 6">
-  <img src="{{site.baseurl}}/images/about/lora_fam2.jpg" alt="Image 7">
-  <img src="{{site.baseurl}}/images/about/pj_party.jpg" alt="Image 8">
-  <img src="{{site.baseurl}}/images/about/trent_family.png" alt="Image 9">
-  <img src="{{site.baseurl}}/images/about/claire.jpg" alt="Image 10">
-  <img src="{{site.baseurl}}/images/about/grandkids.jpg" alt="Image 11">
-  <img src="{{site.baseurl}}/images/about/farm.jpg" alt="Image 12">
-</div>
+  <section class="ocs-about-links" aria-label="More about Safe Passage Heals">
+    <div class="ocs-about-brand">
+      <img src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="Safe Passage Heals logo" loading="lazy">
+      <p>Breaking the cycle of domestic abuse by healing and empowering women and children, enabling them to live new, safe, and productive lives.</p>
+      <div class="ocs-social-links">
+        <a href="https://www.facebook.com/SafePassageHeals/">Facebook</a>
+        <a href="https://www.instagram.com/safepassageheals/">Instagram</a>
+        <a href="https://twitter.com/SafePassageNow">Twitter / X</a>
+        <a href="https://www.linkedin.com/company/safe-passage-heals/">LinkedIn</a>
+        <a href="https://www.youtube.com/@trishsteele1">YouTube</a>
+      </div>
+    </div>
+    <div><h3>Who We Are</h3><a href="/about/#founders-title">Board &amp; Staff</a><a href="/about/#our-story">Our Story</a><a href="https://safepassageheals.org/our-services/">Our Services</a><a href="https://safepassageheals.org/san-diego/">San Diego</a><a href="https://safepassageheals.org/testimonials-success-stories/">Success Stories</a></div>
+    <div><h3>Get Involved</h3><a href="/#events">Events &amp; News</a><a href="https://safepassageheals.org/investor-and-partnership-opportunities/">Partnerships</a><a href="https://safepassageheals.org/safe-nights-campaign/">Safe Nights</a><a href="https://safepassageheals.org/forms/">Forms &amp; Applications</a><a href="https://safepassageheals.org/donations/">Donate</a><a href="https://safepassageheals.org/bequest-donations/">Bequest Donations</a></div>
+    <div><h3>Reach Us</h3><a href="mailto:contact@safepassageheals.org">contact@safepassageheals.org</a><a href="tel:8182327476">818-232-7476</a><p>7120 Hayvenhurst Ave. Suite 314<br>Van Nuys, CA 91406</p><p><strong>Emergency sheltering</strong><br><a href="tel:18007997233">1-800-799-SAFE (7233)</a></p></div>
+  </section>
+  <p class="ocs-copyright">© 2026 Women Crowned in Glory DBA Safe Passage Heals · 501(c)(3) · Tax ID #95-4808038<br>Website by <a href="https://thewebstylist.com/">The Web Stylist</a></p>
+</main>
