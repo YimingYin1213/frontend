@@ -9,6 +9,22 @@ hide_title: true
 ---
 
 <main id="main-content" class="safe-passage-home">
+  <section class="sp-home-hero" aria-labelledby="home-hero-title">
+    <div class="sp-home-hero-copy">
+      <p class="eyebrow">A safe beginning. A stronger tomorrow.</p>
+      <h1 id="home-hero-title">Every woman deserves a <strong>safe way forward.</strong></h1>
+      <p class="sp-home-hero-intro">We help women and children break the cycle of domestic abuse through healing, support, and the tools to build a new life.</p>
+      <div class="sp-home-hero-actions">
+        <a class="sp-hero-button sp-hero-button-primary" href="{{ '/about/' | relative_url }}">About Us <span aria-hidden="true">→</span></a>
+        <a class="sp-hero-button sp-hero-button-secondary" href="{{ '/simulation/' | relative_url }}">Find support <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <figure class="sp-home-hero-photo">
+      <img src="{{ '/images/Women%20meeting.jpg' | relative_url }}" alt="Women meeting together in a supportive community" fetchpriority="high">
+      <figcaption>Healing grows through connection and support.</figcaption>
+    </figure>
+  </section>
+
   <section class="our-story-section" id="our-story" aria-labelledby="our-story-title">
     <p class="logo-instruction">Click the Safe Passage logo to revisit Our Story.</p>
     <h1 id="our-story-title">Over 25 Years of Impact. 4 Pillars of Change.</h1>

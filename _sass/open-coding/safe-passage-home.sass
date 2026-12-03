@@ -258,6 +258,144 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
   border-radius: 72% 28% 35% 65% / 55% 30% 70% 45%
   transform: rotate(18deg)
 
+.sp-home-hero
+  display: grid
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr)
+  align-items: center
+  gap: clamp(36px, 6vw, 88px)
+  width: min(1320px, 100%)
+  min-height: min(760px, calc(100svh - 88px))
+  margin: 0 auto
+  padding: clamp(54px, 8vw, 112px) clamp(24px, 6vw, 82px)
+
+.sp-home-hero-copy
+  max-width: 620px
+
+.sp-home-hero-copy .eyebrow
+  margin-bottom: 24px
+  color: var(--landing-accent)
+  font-size: 11px
+  letter-spacing: .2em
+
+.sp-home-hero-copy h1
+  max-width: 640px
+  margin: 0
+  color: var(--landing-ink)
+  font: 500 clamp(46px, 6.4vw, 82px)/1.04 var(--serif)
+  letter-spacing: -.055em
+
+.sp-home-hero-copy h1 strong
+  color: var(--landing-accent)
+  font-style: italic
+  font-weight: 700
+
+.sp-home-hero-intro
+  max-width: 490px
+  margin: 27px 0 0
+  color: var(--landing-muted)
+  font-size: clamp(15px, 1.35vw, 18px)
+  line-height: 1.85
+
+.sp-home-hero-actions
+  display: flex
+  flex-wrap: wrap
+  gap: 14px
+  margin-top: 35px
+
+.sp-hero-button
+  display: inline-flex
+  min-height: 52px
+  align-items: center
+  justify-content: center
+  gap: 20px
+  padding: 13px 20px
+  border: 1px solid transparent
+  border-radius: 8px
+  font-size: 13px
+  font-weight: 700
+  text-decoration: none
+  transition: transform .18s ease, background-color .18s ease, border-color .18s ease
+
+.sp-hero-button:hover
+  transform: translateY(-2px)
+
+.sp-hero-button-primary
+  background: var(--landing-accent)
+  color: #fff
+
+.sp-hero-button-primary:hover
+  background: var(--deep)
+
+.sp-hero-button-secondary
+  border-color: var(--landing-line)
+  background: transparent
+  color: var(--landing-ink)
+
+.sp-hero-button-secondary:hover
+  border-color: var(--landing-accent)
+  background: var(--landing-control-hover)
+
+.sp-home-hero-photo
+  position: relative
+  min-width: 0
+  height: clamp(390px, 42vw, 590px)
+  margin: 0
+  overflow: hidden
+  border-radius: 44% 44% 24px 24px
+  background: var(--landing-well)
+  box-shadow: 0 28px 80px rgba(60, 35, 86, .16)
+
+.sp-home-hero-photo::after
+  position: absolute
+  inset: 35% 0 0
+  background: linear-gradient(180deg, transparent, rgba(28, 18, 39, .62))
+  content: ""
+  pointer-events: none
+
+.sp-home-hero-photo img
+  display: block
+  width: 100%
+  height: 100%
+  object-fit: cover
+  object-position: center
+
+.sp-home-hero-photo figcaption
+  position: absolute
+  z-index: 1
+  right: 24px
+  bottom: 24px
+  left: 24px
+  color: #fff
+  font-size: 13px
+  font-weight: 600
+
+@media (max-width: 900px)
+  .sp-home-hero
+    grid-template-columns: minmax(0, 1fr) minmax(0, .85fr)
+    gap: 32px
+    padding-right: 30px
+    padding-left: 30px
+  .sp-home-hero-photo
+    height: clamp(360px, 52vw, 500px)
+
+@media (max-width: 560px)
+  .sp-home-hero
+    grid-template-columns: minmax(0, 1fr)
+    gap: 34px
+    min-height: auto
+    padding: 54px 22px 48px
+  .sp-home-hero-copy h1
+    font-size: clamp(43px, 12vw, 62px)
+  .sp-home-hero-intro
+    margin-top: 20px
+  .sp-home-hero-actions
+    margin-top: 26px
+  .sp-hero-button
+    flex: 1 1 160px
+  .sp-home-hero-photo
+    height: min(105vw, 450px)
+    border-radius: 40% 40% 18px 18px
+
 .safe-passage-site .site-nav .trigger
   gap: 12px
 
