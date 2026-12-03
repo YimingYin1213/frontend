@@ -101,8 +101,6 @@ safe_passage:
       dropdown:
         - label: Log in
           url: /login
-        - label: Student calendar
-          url: /student/calendar
 
 # Build settings
 # --------------
