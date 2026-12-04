@@ -90,7 +90,7 @@ safe_passage:
         - label: Our Story
           url: /about/#our-story
         - label: Our Services
-          url: https://safepassageheals.org/our-services/
+          url: /services/
         - label: Board & Staff
           url: /about/#founders-title
         - label: Contact
