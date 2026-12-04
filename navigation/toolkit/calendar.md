@@ -14,21 +14,23 @@ hide_title: true
     <p>Find programs, support, and ways to connect with Safe Passage Heals.</p>
   </header>
 
-  <div class="community-calendar-tools" aria-label="Calendar filters">
-    <label class="community-calendar-search">
-      <input id="communityEventSearch" type="search" aria-label="Search community events" placeholder="Search events" autocomplete="off">
-    </label>
-    <div class="community-calendar-filters" role="group" aria-label="Filter events by type">
-      <button class="community-filter is-active" type="button" data-category="all" aria-pressed="true">All events</button>
-      <button class="community-filter" type="button" data-category="programs" aria-pressed="false">Programs</button>
-      <button class="community-filter" type="button" data-category="support" aria-pressed="false">Support</button>
-      <button class="community-filter" type="button" data-category="community" aria-pressed="false">Community</button>
-      <button class="community-filter" type="button" data-category="fundraising" aria-pressed="false">Fundraising</button>
-      <button class="community-filter" type="button" data-category="saved" aria-pressed="false">Saved <span id="savedEventCount">0</span></button>
+  <div class="community-calendar-discovery">
+    <div class="community-calendar-tools" aria-label="Calendar filters">
+      <label class="community-calendar-search">
+        <input id="communityEventSearch" type="search" aria-label="Search community events" placeholder="Search events" autocomplete="off">
+      </label>
+      <div class="community-calendar-filters" role="group" aria-label="Filter events by type">
+        <button class="community-filter is-active" type="button" data-category="all" aria-pressed="true">All events</button>
+        <button class="community-filter" type="button" data-category="programs" aria-pressed="false">Programs</button>
+        <button class="community-filter" type="button" data-category="support" aria-pressed="false">Support</button>
+        <button class="community-filter" type="button" data-category="community" aria-pressed="false">Community</button>
+        <button class="community-filter" type="button" data-category="fundraising" aria-pressed="false">Fundraising</button>
+        <button class="community-filter" type="button" data-category="saved" aria-pressed="false">Saved <span id="savedEventCount">0</span></button>
+      </div>
     </div>
+    <p id="communityCalendarStatus" class="community-calendar-status" role="status" aria-live="polite">Loading community events…</p>
   </div>
 
-  <p id="communityCalendarStatus" class="community-calendar-status" role="status" aria-live="polite">Loading community events…</p>
   <div id="communityCalendar" aria-label="Community events calendar"></div>
 
   <p class="community-calendar-note">Select an event to see its details. Saved events stay in this browser.</p>
@@ -82,9 +84,21 @@ hide_title: true
     return 'community';
   }
 
-  function isLegacySchoolEvent(event) {
-    const schoolClass = String(event.class || event.period || '').toUpperCase();
-    return ['CSA', 'CSP', 'CSSE'].includes(schoolClass) || /\b(?:CSA|CSP|CSSE)\s*$/i.test(String(event.title || ''));
+  function isOCSEvent(event) {
+    const schoolClasses = [event.class, event.period].map(value => String(value || '').toUpperCase());
+    const ocsDetails = [
+      event.title,
+      event.description,
+      event.category,
+      event.type,
+      event.organization,
+      event.source,
+      event.class,
+      event.period
+    ].join(' ');
+    return schoolClasses.some(schoolClass => ['CSA', 'CSP', 'CSSE'].includes(schoolClass)) ||
+      /\b(?:CSA|CSP|CSSE)\s*$/i.test(String(event.title || '')) ||
+      /\b(?:OCS|Open Coding Society)\b/i.test(ocsDetails);
   }
 
   function visibleEvents() {
@@ -197,7 +211,7 @@ hide_title: true
     })
     .then(events => {
       allEvents = (Array.isArray(events) ? events : [])
-        .filter(event => event && event.title && event.date && !isLegacySchoolEvent(event))
+        .filter(event => event && event.title && event.date && !isOCSEvent(event))
         .map(event => {
           const category = categoryFor(event);
           return {
