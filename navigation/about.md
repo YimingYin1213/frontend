@@ -94,21 +94,4 @@ hide_title: true
     <h2 id="advisory-title">Guided by <strong>experience.</strong></h2>
   </section>
 
-  <section class="ocs-about-links" aria-label="More about Safe Passage Heals">
-    <div class="ocs-about-brand">
-      <img src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="Safe Passage Heals logo" loading="lazy">
-      <p>Breaking the cycle of domestic abuse by healing and empowering women and children, enabling them to live new, safe, and productive lives.</p>
-      <div class="ocs-social-links">
-        <a href="https://www.facebook.com/SafePassageHeals/">Facebook</a>
-        <a href="https://www.instagram.com/safepassageheals/">Instagram</a>
-        <a href="https://twitter.com/SafePassageNow">Twitter / X</a>
-        <a href="https://www.linkedin.com/company/safe-passage-heals/">LinkedIn</a>
-        <a href="https://www.youtube.com/@trishsteele1">YouTube</a>
-      </div>
-    </div>
-    <div><h3>Who We Are</h3><a href="/about/#founders-title">Board &amp; Staff</a><a href="/about/#our-story">Our Story</a><a href="{{ '/services/' | relative_url }}">Our Services</a><a href="https://safepassageheals.org/san-diego/">San Diego</a><a href="https://safepassageheals.org/testimonials-success-stories/">Success Stories</a></div>
-    <div><h3>Get Involved</h3><a href="/#events">Events &amp; News</a><a href="https://safepassageheals.org/investor-and-partnership-opportunities/">Partnerships</a><a href="https://safepassageheals.org/safe-nights-campaign/">Safe Nights</a><a href="https://safepassageheals.org/forms/">Forms &amp; Applications</a><a href="https://safepassageheals.org/donations/">Donate</a><a href="https://safepassageheals.org/bequest-donations/">Bequest Donations</a></div>
-    <div><h3>Reach Us</h3><a href="mailto:contact@safepassageheals.org">contact@safepassageheals.org</a><a href="tel:8182327476">818-232-7476</a><p>7120 Hayvenhurst Ave. Suite 314<br>Van Nuys, CA 91406</p><p><strong>Emergency sheltering</strong><br><a href="tel:18007997233">1-800-799-SAFE (7233)</a></p></div>
-  </section>
-  <p class="ocs-copyright">© 2026 Women Crowned in Glory DBA Safe Passage Heals · 501(c)(3) · Tax ID #95-4808038<br>Website by <a href="https://thewebstylist.com/">The Web Stylist</a></p>
 </main>

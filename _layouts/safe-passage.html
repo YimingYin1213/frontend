@@ -30,6 +30,9 @@
     {% endif %}
     {% include themes/minima/header.html %}
     <div class="page-content" aria-label="Content">{{ content }}</div>
+    <div class="section-wrap">
+      {% include safe-passage-footer-banner.html %}
+    </div>
     <footer class="safe-passage-footer">
       <p>{{ site.safe_passage.footer | default: 'Safe Passage Heals · A safe beginning. A stronger tomorrow.' | escape }}</p>
       <a href="{{ '/' | relative_url }}">Home</a>

@@ -1,7 +1,7 @@
 ---
 layout: safe-passage
-title: Safe Passage Heals | Stories and events
-description: Stories, gatherings, and community events from Safe Passage Heals.
+title: Safe Passage Heals | A safe way forward
+description: For 25 years, Safe Passage Heals has helped women and children escape abuse and rebuild their lives.
 permalink: /
 safe_passage: true
 safe_passage_home: true
@@ -11,46 +11,72 @@ hide_title: true
 <main id="main-content" class="safe-passage-home">
   <section class="sp-home-hero" aria-labelledby="home-hero-title">
     <div class="sp-home-hero-copy">
-      <p class="eyebrow">A safe beginning. A stronger tomorrow.</p>
-      <h1 id="home-hero-title">Every woman deserves a <strong>safe way forward.</strong></h1>
-      <p class="sp-home-hero-intro">We help women and children break the cycle of domestic abuse through healing, support, and the tools to build a new life.</p>
+      <p class="eyebrow">Safe Passage Heals · Since 2000</p>
+      <h1 id="home-hero-title">Help a survivor take the first step to a <strong>new life.</strong></h1>
+      <p class="sp-home-hero-intro">For 25 years, Safe Passage has helped women and children escape abuse and rebuild their lives. Your gift can become a bus pass, a warm meal, or a full healing program.</p>
       <div class="sp-home-hero-actions">
-        <a class="sp-hero-button sp-hero-button-primary" href="{{ '/about/' | relative_url }}">About Us <span aria-hidden="true">→</span></a>
-        <a class="sp-hero-button sp-hero-button-secondary" href="{{ '/simulation/' | relative_url }}">Find support <span aria-hidden="true">→</span></a>
+        <a class="sp-hero-button sp-hero-button-primary" href="https://safepassageheals.org/donations/">Give support <span aria-hidden="true">→</span></a>
+        <a class="sp-hero-button sp-hero-button-secondary" href="{{ '/services/' | relative_url }}">Explore services <span aria-hidden="true">→</span></a>
       </div>
     </div>
     <figure class="sp-home-hero-photo">
       <img src="{{ '/images/Women%20meeting.jpg' | relative_url }}" alt="Women meeting together in a supportive community" fetchpriority="high">
-      <figcaption>Healing grows through connection and support.</figcaption>
+      <figcaption>Every step toward safety deserves support.</figcaption>
     </figure>
   </section>
 
   <section class="our-story-section" id="our-story" aria-labelledby="our-story-title">
-    <p class="logo-instruction">Click the Safe Passage logo to revisit Our Story.</p>
-    <h1 id="our-story-title">Over 25 Years of Impact. 4 Pillars of Change.</h1>
+    <p class="eyebrow">Our purpose</p>
+    <h2 id="our-story-title">A safe place to heal, rebuild, and begin again.</h2>
+    <p class="sp-mission-copy">Safe Passage Heals works to break the cycle of domestic abuse by helping women and children find safety, healing, and the tools to build a new life.</p>
+    <h3 class="sp-pillars-heading">Four pillars guide our work</h3>
     <div class="pillars-grid">
       <article class="pillar-card">
-        <h2>RAISE<br> AWARENESS</h2>
-        <ul><li>We are committed to <strong>raising awareness</strong> about Domestic Violence because our voice holds incredible value and power! Join us in taking a stand against all forms of violence and abuse at our local community event, “Walk a Mile in Her Shoes.”</li></ul>
+        <p class="sp-pillar-number">01</p><h3>Raising Awareness</h3>
+        <p>Bring attention to domestic violence and help create safer, more informed communities.</p>
       </article>
       <article class="pillar-card">
-        <h2>PROMOTE PEACE</h2>
-        <ul><li>We are committed to <strong>promoting respect, equality, and peace</strong> in all relationships. Join Safe Passage support groups to build your self worth that you may be courageous.</li></ul>
+        <p class="sp-pillar-number">02</p><h3>Promoting Peace</h3>
+        <p>Encourage respect, equality, and healthy relationships through support and connection.</p>
       </article>
       <article class="pillar-card">
-        <h2>SPEAK KINDNESS</h2>
-        <ul><li>We are committed to <strong>empowering children</strong> of all ages to bravely speak out against bullying with kind words. Join the Luisa Diaz Foundation in supporting the “Kindness is Cool” initiative that will be spreading into the schools soon.</li></ul>
-        <a href="https://luisadiazfoundation.org">LuisaDiazfoindation.org</a>
+        <p class="sp-pillar-number">03</p><h3>Speaking Kindness</h3>
+        <p>Help children find their voice and choose kindness in their everyday relationships.</p>
       </article>
       <article class="pillar-card">
-        <h2>EDUCATE TO<br> EMPOWER</h2>
-        <ul><li><strong>Knowledge is power.</strong> Through life skills training, financial literacy, career development, and mentorship programs, we give survivors the tools they need to rebuild, grow, and thrive. Because when you educate, you empower.</li></ul>
+        <p class="sp-pillar-number">04</p><h3>Educating to Empower</h3>
+        <p>Share practical knowledge and resources that support independence and a fresh start.</p>
       </article>
     </div>
   </section>
-  <a class="scroll-cue about-us-cue" href="{{ '/about/' | relative_url }}" aria-label="About Us">
-    <span>About Us</span><span class="scroll-cue-arrow" aria-hidden="true">→</span>
-  </a>
+  <section class="sp-programs-section" id="programs" aria-labelledby="programs-title">
+    <div class="sp-section-heading">
+      <p class="eyebrow">Care for the whole person</p>
+      <h2 id="programs-title">Support for the next step</h2>
+      <p>Healing looks different for everyone. Explore the services and resources Safe Passage offers.</p>
+    </div>
+    <div class="sp-program-grid">
+      <a class="sp-program-card" href="{{ '/services/' | relative_url }}">
+        <img src="{{ '/images/sph/Conseling.png' | relative_url }}" alt="Counseling services" loading="lazy">
+        <span class="sp-program-card-copy"><strong>Counseling &amp; wellness</strong><span>Space for emotional healing, guidance, and health education.</span><span class="sp-card-link">Explore services <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="sp-program-card" href="{{ '/services/' | relative_url }}">
+        <img src="{{ '/images/sph/shelter.png' | relative_url }}" alt="Shelter and emergency resources" loading="lazy">
+        <span class="sp-program-card-copy"><strong>Shelter &amp; essentials</strong><span>Safety, emergency resources, and practical assistance for families.</span><span class="sp-card-link">Explore services <span aria-hidden="true">→</span></span></span>
+      </a>
+      <a class="sp-program-card" href="{{ '/services/' | relative_url }}">
+        <img src="{{ '/images/sph/children.png' | relative_url }}" alt="Programs and support for children" loading="lazy">
+        <span class="sp-program-card-copy"><strong>Support for children</strong><span>Counseling, mentorship, and resources to help children grow.</span><span class="sp-card-link">Explore services <span aria-hidden="true">→</span></span></span>
+      </a>
+    </div>
+    <p class="sp-programs-more"><a href="{{ '/services/' | relative_url }}">See all services <span aria-hidden="true">→</span></a></p>
+  </section>
+  <section class="sp-community-note" aria-labelledby="community-title">
+    <p class="eyebrow">A community makes a difference</p>
+    <h2 id="community-title">A safer future is something we build together.</h2>
+    <p>Learning, showing up, and giving what you can all help make a new beginning possible. Find a way to take part that feels right for you.</p>
+    <a href="{{ '/about/' | relative_url }}">Get to know Safe Passage <span aria-hidden="true">→</span></a>
+  </section>
   <section class="events-section" id="events" aria-labelledby="events-title">
     <div class="events-heading">
       <div>
@@ -101,5 +127,9 @@ hide_title: true
         </details>
       </article>
     </div>
+  </section>
+  <section class="sp-final-cta" aria-labelledby="final-cta-title">
+    <div><p class="eyebrow">Help make the next step possible</p><h2 id="final-cta-title">A little support can open a new way forward.</h2><p>Your gift helps provide practical care and healing support for women and children.</p></div>
+    <a class="sp-hero-button sp-hero-button-primary" href="https://safepassageheals.org/donations/">Support Safe Passage <span aria-hidden="true">→</span></a>
   </section>
 </main>
