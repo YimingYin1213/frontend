@@ -29,29 +29,6 @@ hide_title: true
   <ul id="media-pending" class="media-pending"><li>Loading…</li></ul>
 </main>
 
-<style>
-  .media-page { max-width: 760px; padding: 40px 0 72px; }
-  .media-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 42px);
-                 letter-spacing: -1px; line-height: 1.15; margin: 0 0 12px; }
-  .media-title em { color: var(--purple); }
-  .media-intro { color: var(--muted); margin: 0 0 28px; }
-  .media-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 32px;
-                box-shadow: 0 12px 30px rgba(104, 68, 161, 0.08); }
-  .media-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
-  .media-field label { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
-  .media-field input, .media-field select { padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px;
-                background: var(--pale); color: var(--ink); font: inherit; font-size: 15px; }
-  .media-card .button { border: none; cursor: pointer; }
-  .media-message { margin: 14px 0 0; font-size: 14px; font-weight: 600; min-height: 1.4em; }
-  .media-message.ok { color: #2e7d4f; }
-  .media-message.bad { color: #b3261e; }
-  .media-subtitle { font-family: var(--serif); font-weight: 500; font-size: 24px; margin: 40px 0 12px; }
-  .media-pending { list-style: none; padding: 0; margin: 0; }
-  .media-pending li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 16px; margin: 8px 0;
-                      background: var(--pale); border: 1px solid var(--line); border-radius: 12px; }
-  .media-tag { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--purple); }
-</style>
-
 <script type="module">
   import { pythonURI, fetchOptions } from '{{ site.baseurl }}/assets/js/api/config.js';
 

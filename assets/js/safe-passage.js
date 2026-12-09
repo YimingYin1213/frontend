@@ -15,34 +15,11 @@
   if (themePicker) {
     themePicker.value = selectedTheme;
     themePicker.addEventListener('change', () => {
-      body.dataset.theme = themePicker.value;
-      try { localStorage.setItem('safePassageTheme', themePicker.value); } catch (_) { /* Storage may be disabled. */ }
+      selectedTheme = themePicker.value;
+      body.dataset.theme = selectedTheme;
+      try { localStorage.setItem('safePassageTheme', selectedTheme); } catch (_) { /* Storage may be disabled. */ }
     });
   }
-
-  const hoverDropdowns = document.querySelectorAll('.safe-passage-nav-dropdown');
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hoverDropdowns.forEach(dropdown => {
-      let closeTimer;
-      dropdown.querySelector('summary')?.addEventListener('click', event => {
-        if (event.detail > 0) event.preventDefault();
-      });
-      dropdown.addEventListener('pointerenter', event => {
-        if (event.pointerType === 'touch') return;
-        window.clearTimeout(closeTimer);
-        hoverDropdowns.forEach(other => {
-          if (other !== dropdown) other.removeAttribute('open');
-        });
-        dropdown.setAttribute('open', '');
-      });
-      dropdown.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'touch') return;
-        window.clearTimeout(closeTimer);
-        closeTimer = window.setTimeout(() => dropdown.removeAttribute('open'), 130);
-      });
-    });
-  }
-
   const eventCards = document.querySelectorAll('.event-card');
   if (eventCards.length) body.classList.add('events-ready');
   if ('IntersectionObserver' in window) {

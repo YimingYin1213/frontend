@@ -43,65 +43,26 @@ safe_passage:
     burst_particles: 72
     max_particles: 360
   navigation:
-    - label: Home
-      url: /
-      dropdown:
-        - label: Four pillars of change
-          url: /#our-story
-        - label: Events & stories
-          url: /#events
-    - label: Events
-      url: /#events
-      dropdown:
-        - label: Events & stories
-          url: /#events
-        - label: Community calendar
-          url: /student/calendar
-        - label: Event archive
-          url: https://safepassageheals.org/blog/
-    - label: Find support
-      url: /simulation/
-      dropdown:
-        - label: Support simulation
-          url: /simulation/
-        - label: National Domestic Violence Hotline
-          url: https://www.thehotline.org/
-        - label: Contact Safe Passage Heals
-          url: mailto:contact@safepassageheals.org
-    - label: Share media
-      url: /media/
-      dropdown:
-        - label: Share a story or media
-          url: /media/
-        - label: Instagram
-          url: https://www.instagram.com/safepassageheals/
-    - label: Calendar
-      url: /student/calendar
-      class: safe-passage-login
-      dropdown:
-        - label: Community calendar
-          url: /student/calendar
-        - label: Events & stories
-          url: /#events
-    - label: About Us
+    - label: About
       url: /about/
       class: safe-passage-cta
-      dropdown:
-        - label: Our Story
-          url: /about/#our-story
-        - label: Our Services
-          url: /services/
-        - label: Board & Staff
-          url: /about/#founders-title
-        - label: Contact
-          url: mailto:contact@safepassageheals.org
+      description: Learn about the organization, its mission, and its people.
+    - label: Path to Recovery
+      url: /simulation/
+      description: Explore the optional support experience at your own pace.
+    - label: Media
+      url: /media/
+      description: Submit a photo, video, or article for team review.
+    - label: Contact
+      url: mailto:contact@safepassageheals.org
+      description: Send a question to Safe Passage Heals.
+    - label: Events Calendar
+      url: /student/calendar
+      description: Browse community events and ways to connect.
     - label: Log in
       url: /login
       class: safe-passage-login
-      dropdown:
-        - label: Log in
-          url: /login
-
+      description: Sign in or create an account to continue.
 # Build settings
 # --------------
 #

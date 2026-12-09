@@ -185,8 +185,6 @@
 }
 
 .safe-passage-landing .site-nav .safe-passage-login { color: #d4b6f0; }
-.safe-passage-landing .site-nav label[for="nav-trigger"] { display: none; }
-.safe-passage-landing .site-nav .nav-trigger { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .safe-passage-landing.intro-finished .site-nav { animation: landing-menu-arrive .9s ease both; }
 .safe-passage-landing.intro-finished .page-content { animation: landing-content-arrive .6s ease both; }
 
@@ -300,10 +298,6 @@
   .welcome-logo { width: min(52vw, 220px); }
   .welcome-name { top: calc(50% + min(27vw, 114px)); font-size: clamp(24px, 6vw, 32px); }
   .safe-passage-landing .site-nav { top: 12px; right: 12px; }
-  .safe-passage-landing .site-nav label[for="nav-trigger"] { display: block; position: relative; z-index: 4; padding: 8px; cursor: pointer; }
-  .safe-passage-landing .site-nav .menu-icon svg { fill: #e8d8f6; }
-  .safe-passage-landing .site-nav .trigger { display: none; position: absolute; top: 40px; right: 0; flex-direction: column; align-items: stretch; gap: 14px; min-width: 190px; padding: 18px; border: 1px solid #3b2b4a; border-radius: 14px; background: #100b16; }
-  .safe-passage-landing .site-nav .nav-trigger:checked ~ .trigger { display: flex; }
   .safe-passage-landing .site-nav .page-link { font-size: 13px; }
   .safe-passage-landing .landing-brand-mark { width: 220px; height: 220px; }
   .safe-passage-landing .safe-passage-brand-name { width: 280px; }

@@ -9,9 +9,63 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Merriweather:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ '/assets/css/safe-passage.css' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/safe-passage.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
   </head>
   <body class="safe-passage-site{% if page.safe_passage_auth %} safe-passage-auth{% endif %}{% if page.safe_passage_home or page.safe_passage_simulation %} safe-passage-landing{% endif %}{% if page.safe_passage_simulation %} safe-passage-simulation{% endif %}{% if page.safe_passage_home %} intro-finished intro-already-played{% endif %}">
+    {% if page.safe_passage_home %}
+    <script>
+      (() => {
+        const referrer = document.referrer;
+        if (!referrer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        let isExternalReferrer = false;
+        try {
+          isExternalReferrer = new URL(referrer).origin !== window.location.origin;
+        } catch (error) {
+          console.warn('Could not determine whether the homepage referrer is external.', error);
+          return;
+        }
+        if (!isExternalReferrer) return;
+
+        const body = document.body;
+        const intro = document.createElement('div');
+        const image = document.createElement('img');
+        intro.className = 'home-handshake-intro';
+        intro.setAttribute('aria-hidden', 'true');
+        image.alt = '';
+        image.src = {{ '/images/sph/handshake_loader.gif' | relative_url | jsonify }};
+        intro.append(image);
+        body.classList.remove('intro-finished', 'intro-already-played');
+        body.classList.add('home-intro-running');
+        body.prepend(intro);
+
+        let finished = false;
+        let finishTimer;
+        const finish = () => {
+          if (finished) return;
+          finished = true;
+          window.clearTimeout(finishTimer);
+          intro.classList.add('is-leaving');
+          window.setTimeout(() => {
+            intro.remove();
+            body.classList.remove('home-intro-running');
+            body.classList.add('intro-finished', 'intro-already-played');
+          }, 220);
+        };
+
+        finishTimer = window.setTimeout(finish, 3000);
+        image.addEventListener('load', () => {
+          if (finished) return;
+          window.clearTimeout(finishTimer);
+          finishTimer = window.setTimeout(finish, 2230);
+        }, { once: true });
+        image.addEventListener('error', () => {
+          console.error('The homepage handshake intro failed to load.');
+          finish();
+        }, { once: true });
+      })();
+    </script>
+    {% endif %}
     <script>
       (() => {
         try {

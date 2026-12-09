@@ -497,19 +497,17 @@
                 </label>
 
                 <div class="trigger">
-                    {%- for path in site.minima.nav_pages -%}
-                    {%- assign my_page = site.pages | where: "path", path | first -%}
-                    {%- if my_page.title -%}
-                    <a class="page-link" href="{{ my_page.url | relative_url }}">
-                        {%- if my_page.course -%}
-                        {{ my_page.course | upcase | escape }}
-                        {%- else -%}
-                        {{ my_page.title | escape }}
-                        {%- endif -%}
-                    </a>
-                    {%- endif -%}
-                    {%- endfor -%}
-                    <a id="loginArea" href="{{ site.baseurl }}/login">Login</a>
+                    {% for item in site.safe_passage.navigation %}
+                    {% unless item.class contains 'safe-passage-login' %}
+                    <a class="page-link{% if item.class %} {{ item.class }}{% endif %}" href="{% if item.url contains '://' or item.url contains 'mailto:' or item.url contains 'tel:' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label | escape }}</a>
+                    {% endunless %}
+                    {% endfor %}
+                    {% assign login_item = site.safe_passage.navigation | where: "class", "safe-passage-login" | first %}
+                    {% if login_item %}
+                    <div id="loginArea">
+                        <a class="page-link" href="{% if login_item.url contains '://' or login_item.url contains 'mailto:' or login_item.url contains 'tel:' %}{{ login_item.url | escape }}{% else %}{{ login_item.url | relative_url }}{% endif %}"{% if login_item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ login_item.label | escape }}</a>
+                    </div>
+                    {% endif %}
                 </div>
             </nav>
             {%- endif -%}

@@ -3,7 +3,7 @@
             {%- assign default_paths = site.pages | map: "path" -%}
             {%- assign page_paths = site.minima.nav_pages | default: default_paths -%}
             {%- assign titles_size = site.pages | map: 'title' | join: '' | size -%}
-            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{% if page.safe_passage_home %}{{ '/about/#our-story' | relative_url }}{% elsif page.safe_passage_simulation %}{{ '/simulation/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}" data-value="{{ site.title | escape }}"{% if page.safe_passage_home %} aria-label="Safe Passage Heals logo. Click to learn who we are."{% elsif page.safe_passage_simulation %} aria-label="Safe Passage Support simulation logo"{% endif %}>
+            <a class="site-title{% if page.safe_passage %} safe-passage-brand{% endif %}" rel="author" href="{{ '/' | relative_url }}" data-value="{{ site.title | escape }}"{% if page.safe_passage %} aria-label="Safe Passage Heals home"{% endif %}>
                 {% if page.safe_passage %}
                 {% if page.safe_passage_home or page.safe_passage_simulation %}
                 <img id="landing-brand-mark" class="landing-brand-mark" src="{{ '/images/Safe_Passage.png' | relative_url }}" alt="">
@@ -18,54 +18,41 @@
 
             {%- if titles_size > 0 -%}
             <nav class="site-nav">
-                <input type="checkbox" id="nav-trigger" class="nav-trigger" />
-                <label for="nav-trigger" aria-label="Toggle navigation">
-                    <span class="menu-icon">
+                <input type="checkbox" id="nav-trigger" class="nav-trigger" aria-controls="site-navigation" />
+                <label for="nav-trigger" aria-label="Toggle navigation" aria-controls="site-navigation">
+                    <span class="menu-icon" aria-hidden="true">
                         <svg viewBox="0 0 18 15" width="18px" height="15px">
                             <path
                                 d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z" />
                         </svg>
                     </span>
+                    <span class="menu-label">Menu</span>
                 </label>
 
-                <div class="trigger">
-                    {% if page.safe_passage %}
+                <div class="trigger" id="site-navigation">
                     {% for item in site.safe_passage.navigation %}
-                    <details class="safe-passage-nav-dropdown{% if item.class contains 'safe-passage-cta' %} is-cta{% endif %}">
-                        <summary class="page-link {{ item.class }}">{{ item.label | escape }}<span class="nav-dropdown-caret" aria-hidden="true"></span></summary>
-                        <div class="safe-passage-dropdown-panel">
-                            <a class="safe-passage-dropdown-home" href="{{ item.url | relative_url }}">Open {{ item.label | escape }}</a>
-                            {% for child in item.dropdown %}
-                            <a href="{{ child.url | relative_url }}">{{ child.label | escape }}</a>
-                            {% endfor %}
-                        </div>
-                    </details>
+                    {% unless item.class contains 'safe-passage-login' %}
+                    <a class="page-link{% if page.safe_passage and item.class %} {{ item.class }}{% endif %}" href="{% if item.url contains '://' or item.url contains 'mailto:' or item.url contains 'tel:' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label | escape }}</a>
+                    {% endunless %}
                     {% endfor %}
-                    <details class="safe-passage-nav-dropdown safe-passage-theme-dropdown">
-                        <summary class="page-link">Theme<span class="nav-dropdown-caret" aria-hidden="true"></span></summary>
-                        <div class="safe-passage-dropdown-panel safe-passage-theme-panel">
-                            <label class="safe-passage-theme-control" for="safe-passage-theme">Choose appearance
-                                <select id="safe-passage-theme" aria-label="Choose color theme">
-                                    <option value="light">Light</option>
-                                    <option value="midnight">Dark</option>
-                                </select>
-                            </label>
-                        </div>
-                    </details>
+                    {% assign login_item = site.safe_passage.navigation | where: "class", "safe-passage-login" | first %}
+                    {% if page.safe_passage %}
+                    <div class="safe-passage-utilities">
+                        {% if login_item %}
+                        <a class="page-link {{ login_item.class }}" href="{% if login_item.url contains '://' or login_item.url contains 'mailto:' or login_item.url contains 'tel:' %}{{ login_item.url | escape }}{% else %}{{ login_item.url | relative_url }}{% endif %}"{% if login_item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ login_item.label | escape }}</a>
+                        {% endif %}
+                        <label class="safe-passage-theme-control" for="safe-passage-theme">Theme
+                            <select id="safe-passage-theme" aria-label="Choose color theme">
+                                <option value="light">Light</option>
+                                <option value="midnight">Dark</option>
+                            </select>
+                        </label>
+                    </div>
+                    {% elsif login_item %}
+                    <div id="loginArea">
+                        <a class="page-link" href="{% if login_item.url contains '://' or login_item.url contains 'mailto:' or login_item.url contains 'tel:' %}{{ login_item.url | escape }}{% else %}{{ login_item.url | relative_url }}{% endif %}"{% if login_item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ login_item.label | escape }}</a>
+                    </div>
                     {% else %}
-                    {%- for path in site.minima.nav_pages -%}
-                    {%- assign my_page = site.pages | where: "path", path | first -%}
-                    {%- if my_page.title -%}
-                    <a class="page-link" href="{{ my_page.url | relative_url }}">
-                        {%- if my_page.course -%}
-                            {{ my_page.course | upcase | escape }}
-                        {%- else -%}
-                            {{ my_page.title | escape }}
-                        {%- endif -%}
-                    </a>
-                    {%- endif -%}
-                    {%- endfor -%}
-                    <a id="loginArea" class="page-link" href="{{ site.baseurl }}/login">Login</a>
                     {% endif %}
                 </div>
             </nav>

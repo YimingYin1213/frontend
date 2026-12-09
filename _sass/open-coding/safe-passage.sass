@@ -1454,12 +1454,14 @@ body.safe-passage-site[data-theme="midnight"] .site-header
 
 body.safe-passage-site[data-theme="midnight"] .safe-passage-brand-name,
 body.safe-passage-site[data-theme="midnight"] .safe-passage-brand-name strong,
-body.safe-passage-site[data-theme="midnight"] .site-nav .page-link,
-body.safe-passage-site[data-theme="midnight"] .safe-passage-theme-control
+body.safe-passage-site[data-theme="midnight"] .site-nav .page-link
   color: #f4effa
 
 body.safe-passage-site[data-theme="midnight"] .safe-passage-brand-name small
   color: #c0b5ce
+
+body.safe-passage-site[data-theme="midnight"] .safe-passage-theme-control
+  color: #f4effa
 
 body.safe-passage-site[data-theme="midnight"] .safe-passage-theme-control select
   background: #17131d
@@ -1636,6 +1638,12 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc .fc-eve
   margin-bottom: 18px
   border-bottom: 1px solid rgba(104, 68, 161, 0.16)
 
+.community-calendar-layout
+  display: grid
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, .75fr)
+  align-items: start
+  gap: 22px
+
 .safe-passage-calendar #calendar
   margin: 0
   padding: 24px
@@ -1648,6 +1656,10 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc .fc-eve
   display: grid
   gap: 10px
   margin: 0
+
+.community-calendar-tools
+  grid-template-columns: minmax(220px, .75fr) minmax(0, 1.6fr) auto
+  align-items: center
 
 .community-calendar-search input
   width: 100%
@@ -1665,8 +1677,26 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc .fc-eve
 
 .community-calendar-filters
   display: flex
+  align-items: center
   flex-wrap: wrap
   gap: 9px
+
+.community-filter-clear
+  min-height: 38px
+  padding: 8px 10px
+  border: 0
+  background: transparent
+  color: #6844a1
+  font: 600 12px var(--sans)
+  text-decoration: underline
+  text-underline-offset: 3px
+  cursor: pointer
+
+.community-filter-clear:focus-visible,
+.community-upcoming-details:focus-visible,
+.community-event-registration:focus-visible
+  outline: 3px solid #cbb9df
+  outline-offset: 3px
 
 .community-filter,
 .community-event-primary,
@@ -1705,6 +1735,100 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc .fc-eve
 .community-calendar-status
   margin-top: 12px
 
+.community-calendar-layout #communityCalendar
+  min-width: 0
+  margin: 0
+  padding: 20px
+  border: 1px solid #e9e3ef
+  border-radius: 10px
+  background: #fff
+
+.community-upcoming
+  min-width: 0
+  padding: 22px
+  border: 1px solid #e9e3ef
+  border-radius: 10px
+  background: #fff
+
+.community-upcoming-heading
+  margin-bottom: 16px
+  padding-bottom: 13px
+  border-bottom: 1px solid #eee8f4
+
+.community-upcoming-heading .eyebrow
+  margin: 0 0 7px
+  color: #6844a1
+  font-size: 10px
+  font-weight: 700
+  letter-spacing: .14em
+  text-transform: uppercase
+
+.community-upcoming-heading h2
+  margin: 0
+  color: #302543
+  font: 600 22px/1.25 var(--serif)
+
+.community-upcoming-month
+  margin: 6px 0 0
+  color: #655772
+  font-size: 12px
+
+.community-upcoming-list
+  display: grid
+  gap: 0
+
+.community-upcoming-item
+  padding: 16px 0
+  border-bottom: 1px solid #eee8f4
+
+.community-upcoming-item:first-child
+  padding-top: 0
+
+.community-upcoming-item:last-child
+  padding-bottom: 0
+  border-bottom: 0
+
+.community-upcoming-date
+  margin: 0 0 5px
+  color: #6844a1
+  font-size: 11px
+  font-weight: 700
+  letter-spacing: .04em
+  text-transform: uppercase
+
+.community-upcoming-item h3
+  margin: 0 0 7px
+  color: #302543
+  font-size: 16px
+  line-height: 1.35
+
+.community-upcoming-description
+  display: -webkit-box
+  overflow: hidden
+  margin: 0
+  color: #655772
+  font-size: 12px
+  line-height: 1.6
+  -webkit-box-orient: vertical
+  -webkit-line-clamp: 3
+
+.community-upcoming-details
+  margin: 10px 0 0
+  padding: 0
+  border: 0
+  background: transparent
+  color: #6844a1
+  font: 700 12px var(--sans)
+  text-decoration: underline
+  text-underline-offset: 3px
+  cursor: pointer
+
+.community-upcoming-empty
+  margin: 0
+  color: #655772
+  font-size: 13px
+  line-height: 1.6
+
 .community-calendar-note
   margin: 14px 0 0
 
@@ -1742,6 +1866,31 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc .fc-eve
 
 .community-event-date
   font-weight: 700
+
+.community-event-location
+  color: #655772
+  font-size: 14px
+
+.community-event-image
+  display: block
+  width: 100%
+  max-height: 280px
+  margin: 18px 0
+  object-fit: cover
+  background: #f4f0f7
+
+.community-event-image[hidden],
+.community-event-registration[hidden]
+  display: none
+
+.community-event-registration
+  display: inline-block
+  margin-top: 6px
+  color: #6844a1
+  font-size: 14px
+  font-weight: 700
+  text-decoration: underline
+  text-underline-offset: 3px
 
 .community-event-close
   position: absolute
@@ -1917,66 +2066,136 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc .fc-scr
   .safe-passage-calendar #communityCalendar
     padding: 12px
 
-/* Tablet and phone layout refinements. */
+/* Collapse the full Safe Passage link list behind a mobile menu control. */
 @media (max-width: 1100px)
-  .safe-passage-site .site-header > .wrapper
+  body.safe-passage-site:not(.safe-passage-landing) .site-header > .wrapper
     width: calc(100% - 40px)
+    flex-wrap: nowrap
+    padding: 10px 0
 
-  .safe-passage-site .site-nav
+  body.safe-passage-site:not(.safe-passage-landing) .site-nav
+    position: relative
+    z-index: 30
+    flex: 0 0 auto
+    width: auto
     margin-left: auto
 
-  .safe-passage-site .site-nav .nav-trigger
+  body.safe-passage-site:not(.safe-passage-landing) .site-nav .trigger
+    display: none
     position: absolute
-    width: 1px
-    height: 1px
-    opacity: 0
+    top: calc(100% + 10px)
+    right: 0
+    flex-direction: column
+    align-items: stretch
+    gap: 2px
+    width: min(340px, calc(100vw - 32px))
+    max-height: none
+    overflow-y: auto
+    padding: 8px
+    border: 1px solid var(--line)
+    border-radius: 8px
+    background: var(--white)
+    box-shadow: 0 12px 30px rgba(20, 14, 30, .18)
 
-  .safe-passage-site .site-nav label[for="nav-trigger"]
-    display: inline-flex
+  body.safe-passage-site:not(.safe-passage-landing) .site-nav .nav-trigger:checked ~ .trigger
+    display: flex
+
+  body.safe-passage-site:not(.safe-passage-landing) .site-nav .page-link
+    display: block
+    width: 100%
+    margin: 0
+    padding: 11px 12px
+    text-align: left
+
+  body.safe-passage-site:not(.safe-passage-landing) .site-nav label[for="nav-trigger"]
+    display: flex
     align-items: center
     justify-content: center
-    width: 44px
-    height: 44px
-    border: 1px solid #d8cce5
-    border-radius: 50%
+    gap: 8px
+    min-width: 44px
+    min-height: 44px
+    padding: 8px 10px
+    border: 1px solid var(--line)
+    border-radius: 6px
+    background: var(--pale)
+    color: var(--purple)
+    font: 600 12px/1 var(--sans)
     cursor: pointer
 
-  .safe-passage-site .site-nav .trigger
-    display: none !important
-    position: absolute
-    top: calc(100% + 12px)
-    right: 0
-    left: auto
+  body.safe-passage-site:not(.safe-passage-landing) .site-nav .nav-trigger:focus-visible + label[for="nav-trigger"]
+    outline: 3px solid var(--purple)
+    outline-offset: 3px
+
+  body.safe-passage-site:not(.safe-passage-landing) .safe-passage-utilities
+    width: 100%
     flex-direction: column
     align-items: stretch
     gap: 8px
-    width: min(340px, calc(100vw - 32px))
-    max-height: calc(100vh - 110px)
+    margin: 6px 0 0
+    padding: 12px 8px 4px
+    border-top: 1px solid var(--line)
+    border-left: 0
+
+  body.safe-passage-site:not(.safe-passage-landing)[data-theme="midnight"] .site-nav .trigger
+    background: var(--white)
+
+  body.safe-passage-landing .site-nav
+    top: max(12px, env(safe-area-inset-top))
+    right: max(12px, env(safe-area-inset-right))
+    z-index: 30
+
+  body.safe-passage-landing .site-nav .trigger
+    display: none
+    position: absolute
+    top: calc(100% + 10px)
+    right: 0
+    flex-direction: column
+    align-items: stretch
+    gap: 2px
+    width: min(340px, calc(100vw - 24px))
+    max-height: calc(100svh - 90px)
     overflow-y: auto
-    padding: 18px
-    border: 1px solid #e9e3ef
-    border-radius: 14px
-    background: #fff
-    box-shadow: 0 14px 34px rgba(48, 37, 67, .16)
-
-  .safe-passage-site .site-nav .nav-trigger:checked + label + .trigger
-    display: flex !important
-
-  .safe-passage-site .site-nav .trigger .page-link
-    margin: 0
-    padding: 10px 12px
+    padding: 8px
+    border: 1px solid var(--line)
     border-radius: 8px
+    background: var(--white)
+    box-shadow: 0 12px 30px rgba(20, 14, 30, .24)
 
-  .safe-passage-theme-control
-    justify-content: space-between
-    padding: 8px 12px 2px
+  body.safe-passage-landing .site-nav .nav-trigger:checked ~ .trigger
+    display: flex
 
-  body.safe-passage-site[data-theme="midnight"] .site-nav label[for="nav-trigger"]
-    border-color: #55426b
+  body.safe-passage-landing .site-nav label[for="nav-trigger"]
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 8px
+    min-width: 44px
+    min-height: 44px
+    padding: 8px 10px
+    border: 1px solid var(--line)
+    border-radius: 6px
+    background: var(--white)
+    color: var(--purple)
+    font: 600 12px/1 var(--sans)
+    cursor: pointer
 
-  body.safe-passage-site[data-theme="midnight"] .site-nav .trigger
-    border-color: #393044
-    background: #17131d
+  body.safe-passage-landing .site-nav .page-link:not(.safe-passage-cta)
+    display: block
+    width: 100%
+    padding: 11px 12px
+    border-radius: 4px
+    color: var(--ink)
+    text-align: left
+
+  body.safe-passage-landing .safe-passage-utilities
+    width: 100%
+    flex-direction: column
+    align-items: stretch
+    gap: 8px
+    margin: 6px 0 0
+    padding: 12px 8px 4px
+    border-top: 1px solid var(--line)
+    border-left: 0
 
 @media (max-width: 700px)
   .safe-passage-calendar
@@ -2202,6 +2421,101 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc
   --fc-button-hover-bg-color: #46296f
   --fc-button-active-bg-color: #46296f
   --fc-today-bg-color: #211a2b
+
+body.safe-passage-site[data-theme="midnight"] .community-calendar-layout #communityCalendar,
+body.safe-passage-site[data-theme="midnight"] .community-upcoming
+  background: #17131d
+  border-color: #393044
+
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-heading h2,
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-item h3
+  color: #f4effa
+
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-heading,
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-item
+  border-color: #393044
+
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-month,
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-description,
+body.safe-passage-site[data-theme="midnight"] .community-upcoming-empty
+  color: #c0b5ce
+
+body.safe-passage-site[data-theme="midnight"] .community-filter.is-active
+  background: #6844a1
+  color: #fff
+
+.safe-passage-calendar .community-filter:not(.is-active)
+  border-color: #d8cce5 !important
+  background-color: #fff !important
+  color: #51405f !important
+
+.safe-passage-calendar .community-filter:not(.is-active):hover
+  border-color: #cbb9df !important
+  background-color: #f5f0fa !important
+  color: #46296f !important
+
+.safe-passage-calendar .community-filter.is-active,
+.safe-passage-calendar .community-filter.is-active:hover
+  border-color: #6844a1 !important
+  background-color: #6844a1 !important
+  color: #fff !important
+
+.safe-passage-calendar .community-filter-clear
+  border-color: transparent !important
+  background-color: transparent !important
+  color: #6844a1 !important
+
+.safe-passage-calendar .community-filter-clear:hover
+  border-color: transparent !important
+  background-color: #f5f0fa !important
+  color: #46296f !important
+
+.safe-passage-calendar .community-upcoming-details
+  min-height: 0 !important
+  border-color: transparent !important
+  background-color: transparent !important
+  color: #6844a1 !important
+
+.safe-passage-calendar .community-upcoming-details:hover
+  border-color: transparent !important
+  background-color: transparent !important
+  color: #46296f !important
+
+body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .community-filter:not(.is-active)
+  border-color: #55426b !important
+  background-color: #211a2b !important
+  color: #e4d2ff !important
+
+body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .community-upcoming-details
+  color: #d7c3ef !important
+
+@media (max-width: 960px)
+  .community-calendar-tools
+    grid-template-columns: minmax(0, 1fr) auto
+  .community-calendar-search
+    grid-column: 1 / -1
+  .community-calendar-layout
+    grid-template-columns: minmax(0, 1fr)
+  .community-upcoming
+    order: 2
+
+@media (max-width: 560px)
+  .community-calendar-tools
+    grid-template-columns: minmax(0, 1fr)
+  .community-calendar-search
+    grid-column: auto
+  .community-filter-clear
+    justify-self: start
+  .community-calendar-layout #communityCalendar
+    padding: 10px
+  .community-upcoming
+    padding: 18px
+  .community-event-backdrop
+    padding: 12px
+  .community-event-dialog
+    max-height: calc(100dvh - 24px)
+    overflow-y: auto
+
 
 @media (max-width: 1100px)
   .safe-passage-site .site-nav .trigger
@@ -2635,3 +2949,111 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .fc
   .safe-passage-home .closing-card
     gap: 24px
     padding: 32px 24px
+
+.safe-passage-site .site-nav .trigger
+  flex-wrap: wrap
+  justify-content: flex-end
+  gap: 8px 12px
+
+.safe-passage-site .media-page
+  max-width: 760px
+  padding: 40px 0 72px
+
+.safe-passage-site .media-title,
+.safe-passage-site .sim-title
+  margin: 0 0 12px
+  font: 500 clamp(30px, 4vw, 42px)/1.15 var(--serif)
+  letter-spacing: -1px
+
+.safe-passage-site .media-title em
+  color: var(--purple)
+
+.safe-passage-site .media-intro
+  margin: 0 0 28px
+  color: var(--muted)
+
+.safe-passage-site .media-card
+  padding: 28px 32px
+  border: 1px solid var(--line)
+  border-radius: 22px
+  background: #fff
+  box-shadow: 0 12px 30px rgba(104, 68, 161, .08)
+
+.safe-passage-site .media-field
+  display: flex
+  flex-direction: column
+  gap: 6px
+  margin-bottom: 18px
+
+.safe-passage-site .media-field label
+  color: var(--muted)
+  font-size: 12px
+  font-weight: 700
+  letter-spacing: 1px
+  text-transform: uppercase
+
+.safe-passage-site .media-field input,
+.safe-passage-site .media-field select
+  padding: 12px 14px
+  border: 1px solid var(--line)
+  border-radius: 12px
+  background: var(--pale)
+  color: var(--ink)
+  font: inherit
+  font-size: 15px
+
+.safe-passage-site .media-card .button
+  border: 0
+  cursor: pointer
+
+.safe-passage-site .media-message
+  min-height: 1.4em
+  margin: 14px 0 0
+  font-size: 14px
+  font-weight: 600
+
+.safe-passage-site .media-message.ok
+  color: #2e7d4f
+
+.safe-passage-site .media-message.bad
+  color: #b3261e
+
+.safe-passage-site .media-subtitle
+  margin: 40px 0 12px
+  font: 500 24px var(--serif)
+
+.safe-passage-site .media-pending
+  margin: 0
+  padding: 0
+  list-style: none
+
+.safe-passage-site .media-pending li
+  display: flex
+  justify-content: space-between
+  gap: 12px
+  margin: 8px 0
+  padding: 12px 16px
+  border: 1px solid var(--line)
+  border-radius: 12px
+  background: var(--pale)
+
+.safe-passage-site .media-tag
+  color: var(--purple)
+  font-size: 11px
+  font-weight: 700
+  letter-spacing: 1px
+  text-transform: uppercase
+
+.safe-passage-site .sim-page
+  max-width: 760px
+  padding: 40px 0 72px
+
+body.safe-passage-site[data-theme="midnight"] .media-card
+  background: #17131d
+
+@media (max-width: 560px)
+  .safe-passage-site .media-card
+    padding: 22px 18px
+
+  .safe-passage-site .media-pending li
+    flex-wrap: wrap

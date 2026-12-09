@@ -23,9 +23,3 @@ export { GameControl };
   </section>
 
 </main>
-
-<style>
-  .sim-page { max-width: 760px; padding: 40px 0 72px; }
-  .sim-title { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 4vw, 42px);
-               letter-spacing: -1px; line-height: 1.15; margin: 0 0 12px; }
-</style>

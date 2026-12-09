@@ -21,17 +21,30 @@ hide_title: true
       </label>
       <div class="community-calendar-filters" role="group" aria-label="Filter events by type">
         <button class="community-filter is-active" type="button" data-category="all" aria-pressed="true">All events</button>
-        <button class="community-filter" type="button" data-category="programs" aria-pressed="false">Programs</button>
-        <button class="community-filter" type="button" data-category="support" aria-pressed="false">Support</button>
-        <button class="community-filter" type="button" data-category="community" aria-pressed="false">Community</button>
-        <button class="community-filter" type="button" data-category="fundraising" aria-pressed="false">Fundraising</button>
+        <button class="community-filter" type="button" data-category="awareness" aria-pressed="false">Awareness</button>
+        <button class="community-filter" type="button" data-category="community" aria-pressed="false">Community events</button>
+        <button class="community-filter" type="button" data-category="fundraiser" aria-pressed="false">Fundraisers</button>
+        <button class="community-filter" type="button" data-category="workshop" aria-pressed="false">Workshops</button>
         <button class="community-filter" type="button" data-category="saved" aria-pressed="false">Saved <span id="savedEventCount">0</span></button>
       </div>
+      <button id="clearCommunityFilters" class="community-filter-clear" type="button">Clear filters</button>
     </div>
     <p id="communityCalendarStatus" class="community-calendar-status" role="status" aria-live="polite">Loading community events…</p>
   </div>
 
-  <div id="communityCalendar" aria-label="Community events calendar"></div>
+  <div class="community-calendar-layout">
+    <div id="communityCalendar" aria-label="Community events calendar"></div>
+    <aside class="community-upcoming" aria-labelledby="communityUpcomingTitle">
+      <div class="community-upcoming-heading">
+        <p class="eyebrow">Plan a visit</p>
+        <h2 id="communityUpcomingTitle">Upcoming events</h2>
+        <p id="communityUpcomingMonth" class="community-upcoming-month"></p>
+      </div>
+      <div id="communityUpcomingList" class="community-upcoming-list" aria-live="polite">
+        <p class="community-upcoming-empty">Loading events…</p>
+      </div>
+    </aside>
+  </div>
 
   <p class="community-calendar-note">Select an event to see its details. Saved events stay in this browser.</p>
 </section>
@@ -42,7 +55,10 @@ hide_title: true
     <p id="communityEventCategory" class="eyebrow">Community event</p>
     <h2 id="communityEventTitle"></h2>
     <p id="communityEventDate" class="community-event-date"></p>
+    <p id="communityEventLocation" class="community-event-location" hidden></p>
+    <img id="communityEventImage" class="community-event-image" alt="" hidden>
     <p id="communityEventDescription"></p>
+    <a id="communityEventRegistration" class="community-event-registration" target="_blank" rel="noopener noreferrer" hidden>More event information <span aria-hidden="true">↗</span></a>
     <div class="community-event-actions">
       <button id="saveCommunityEvent" type="button" class="community-event-primary">Save event</button>
       <button id="downloadCommunityEvent" type="button" class="community-event-secondary">Add to calendar</button>
@@ -59,15 +75,25 @@ hide_title: true
   const statusEl = document.getElementById('communityCalendarStatus');
   const searchEl = document.getElementById('communityEventSearch');
   const modal = document.getElementById('communityEventModal');
+  const upcomingList = document.getElementById('communityUpcomingList');
+  const upcomingMonth = document.getElementById('communityUpcomingMonth');
   const savedKey = 'safePassageSavedCommunityEvents';
   let allEvents = [];
   let selectedCategory = 'all';
   let calendar;
   let activeEvent;
+  let selectedMonth = '';
 
   function getSavedEvents() {
     try { return new Set(JSON.parse(localStorage.getItem(savedKey) || '[]')); }
     catch (_) { return new Set(); }
+  }
+
+  function parseEventDate(value) {
+    if (value instanceof Date) return value;
+    const dateOnly = String(value || '').match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (dateOnly) return new Date(Number(dateOnly[1]), Number(dateOnly[2]) - 1, Number(dateOnly[3]));
+    return new Date(value);
   }
 
   function setSavedEvents(saved) {
@@ -77,10 +103,10 @@ hide_title: true
 
   function categoryFor(event) {
     const explicit = String(event.category || event.type || '').toLowerCase();
-    if (/program/.test(explicit)) return 'programs';
-    if (/support|counsel|healing|group/.test(explicit)) return 'support';
-    if (/fundrais|donat|walk|gala/.test(explicit)) return 'fundraising';
-    if (/community|event|outreach/.test(explicit)) return 'community';
+    const text = [event.title, event.description, event.keywords, explicit].join(' ').toLowerCase();
+    if (/workshop|class|training|education session/.test(text)) return 'workshop';
+    if (/fundrais|donat|benefit|gala/.test(text)) return 'fundraiser';
+    if (/awareness|domestic violence|\bdv\b|walk a mile|advocacy/.test(text)) return 'awareness';
     return 'community';
   }
 
@@ -106,10 +132,52 @@ hide_title: true
     const saved = getSavedEvents();
     return allEvents.filter(event => {
       const matchesCategory = selectedCategory === 'all' ||
-        (selectedCategory === 'saved' ? saved.has(event.id) : event.category === selectedCategory);
-      const matchesQuery = !query || `${event.title} ${event.description} ${event.category}`.toLowerCase().includes(query);
+        (selectedCategory === 'saved' ? saved.has(event.id) : event.extendedProps.category === selectedCategory);
+      const searchable = [event.title, event.extendedProps.description, event.extendedProps.categoryLabel, event.extendedProps.keywords].join(' ').toLowerCase();
+      const matchesQuery = !query || searchable.includes(query);
       return matchesCategory && matchesQuery;
     });
+  }
+
+  function renderUpcomingEvents() {
+    upcomingList.replaceChildren();
+    const visible = visibleEvents();
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const events = visible
+      .filter(event => event.extendedProps.monthKey === selectedMonth && parseEventDate(event.start) >= today)
+      .sort((a, b) => parseEventDate(a.start) - parseEventDate(b.start));
+
+    if (!events.length) {
+      const empty = document.createElement('p');
+      empty.className = 'community-upcoming-empty';
+      empty.textContent = visible.length ? 'No upcoming events match these filters in this month.' : 'No events match these filters yet.';
+      upcomingList.append(empty);
+      return;
+    }
+
+    for (const event of events) {
+      const item = document.createElement('article');
+      item.className = 'community-upcoming-item';
+      const date = document.createElement('p');
+      date.className = 'community-upcoming-date';
+      date.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(parseEventDate(event.start));
+      const title = document.createElement('h3');
+      title.textContent = event.title;
+      const description = document.createElement('p');
+      description.className = 'community-upcoming-description';
+      description.textContent = event.extendedProps.description || 'Event details are available in the event view.';
+      const details = document.createElement('button');
+      details.className = 'community-upcoming-details';
+      details.type = 'button';
+      details.textContent = 'View details →';
+      details.addEventListener('click', () => {
+        const calendarEvent = calendar.getEventById(event.id);
+        if (calendarEvent) openEvent(calendarEvent);
+      });
+      item.append(date, title, description, details);
+      upcomingList.append(item);
+    }
   }
 
   function refreshEvents() {
@@ -118,21 +186,36 @@ hide_title: true
     calendar.addEventSource(visibleEvents());
     const shown = visibleEvents().length;
     statusEl.textContent = shown ? `${shown} ${shown === 1 ? 'event' : 'events'} shown` : 'No events match these filters yet.';
+    renderUpcomingEvents();
   }
 
-  function displayDate(date) {
-    return new Intl.DateTimeFormat('en-US', {
-      weekday: 'long', month: 'long', day: 'numeric', year: 'numeric',
-      hour: 'numeric', minute: '2-digit'
-    }).format(date);
+  function displayDate(date, hasTime) {
+    return new Intl.DateTimeFormat('en-US', hasTime
+      ? { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }
+      : { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(date);
   }
 
   function openEvent(event) {
     activeEvent = event;
     document.getElementById('communityEventCategory').textContent = event.extendedProps.categoryLabel;
     document.getElementById('communityEventTitle').textContent = event.title;
-    document.getElementById('communityEventDate').textContent = displayDate(event.start);
-    document.getElementById('communityEventDescription').textContent = event.extendedProps.description || 'More details will be shared soon.';
+    const dateText = displayDate(event.start, event.extendedProps.hasTime);
+    document.getElementById('communityEventDate').textContent = event.extendedProps.end
+      ? `${dateText} – ${displayDate(parseEventDate(event.extendedProps.end), /T\d{2}:\d{2}/.test(String(event.extendedProps.end)))}`
+      : dateText;
+    document.getElementById('communityEventDescription').textContent = event.extendedProps.description || 'No additional event details are available.';
+    const location = document.getElementById('communityEventLocation');
+    location.textContent = event.extendedProps.location ? `Location: ${event.extendedProps.location}` : '';
+    location.hidden = !event.extendedProps.location;
+    const image = document.getElementById('communityEventImage');
+    image.hidden = !event.extendedProps.image;
+    image.alt = event.extendedProps.imageAlt || event.title;
+    if (event.extendedProps.image) image.src = event.extendedProps.image;
+    else image.removeAttribute('src');
+    const registration = document.getElementById('communityEventRegistration');
+    const registrationUrl = event.extendedProps.registrationUrl;
+    registration.href = registrationUrl || '#';
+    registration.hidden = !registrationUrl;
     const saved = getSavedEvents().has(event.id);
     const saveButton = document.getElementById('saveCommunityEvent');
     saveButton.textContent = saved ? 'Remove saved event' : 'Save event';
@@ -171,6 +254,12 @@ hide_title: true
     headerToolbar: { left: 'prev,next today', center: 'title', right: 'dayGridMonth,timeGridWeek,listMonth' },
     views: { dayGridMonth: { buttonText: 'Month' }, timeGridWeek: { buttonText: 'Week' }, listMonth: { buttonText: 'Agenda' } },
     events: [],
+    datesSet(info) {
+      const monthStart = info.view.currentStart;
+      selectedMonth = `${monthStart.getFullYear()}-${String(monthStart.getMonth() + 1).padStart(2, '0')}`;
+      upcomingMonth.textContent = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(monthStart);
+      renderUpcomingEvents();
+    },
     eventClick(info) { openEvent(info.event); },
     eventDidMount(info) { info.el.title = info.event.extendedProps.description || info.event.title; }
   });
@@ -189,6 +278,17 @@ hide_title: true
     });
   });
   searchEl.addEventListener('input', refreshEvents);
+  document.getElementById('clearCommunityFilters').addEventListener('click', () => {
+    searchEl.value = '';
+    selectedCategory = 'all';
+    document.querySelectorAll('.community-filter').forEach(filter => {
+      const active = filter.dataset.category === 'all';
+      filter.classList.toggle('is-active', active);
+      filter.setAttribute('aria-pressed', String(active));
+    });
+    refreshEvents();
+    searchEl.focus();
+  });
   document.getElementById('closeCommunityEvent').addEventListener('click', closeEvent);
   modal.addEventListener('click', event => { if (event.target === modal) closeEvent(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeEvent(); });
@@ -214,6 +314,10 @@ hide_title: true
         .filter(event => event && event.title && event.date && !isOCSEvent(event))
         .map(event => {
           const category = categoryFor(event);
+          const rawDate = String(event.date);
+          const parsedDate = parseEventDate(event.date);
+          const registrationUrl = event.registrationUrl || event.registration_url || event.registration || '';
+          const validRegistrationUrl = /^https?:\/\//i.test(String(registrationUrl)) ? String(registrationUrl) : '';
           return {
             id: String(event.id || `${event.title}-${event.date}`),
             title: event.title,
@@ -222,7 +326,15 @@ hide_title: true
             extendedProps: {
               description: event.description || '',
               category,
-              categoryLabel: category[0].toUpperCase() + category.slice(1)
+              categoryLabel: category === 'fundraiser' ? 'Fundraiser' : category === 'workshop' ? 'Workshop' : category === 'awareness' ? 'Awareness event' : 'Community event',
+              keywords: event.keywords || event.tags || '',
+              location: event.location || event.venue || event.meetingUrl || event.meeting_url || '',
+              end: event.end || event.endDate || event.end_date || '',
+              image: event.image || event.imageUrl || event.image_url || '',
+              imageAlt: event.imageAlt || event.image_alt || '',
+              registrationUrl: validRegistrationUrl,
+              hasTime: /T\d{2}:\d{2}/.test(rawDate),
+              monthKey: /^\d{4}-\d{2}/.test(rawDate) ? rawDate.slice(0, 7) : `${parsedDate.getFullYear()}-${String(parsedDate.getMonth() + 1).padStart(2, '0')}`
             }
           };
         });
@@ -231,5 +343,10 @@ hide_title: true
     .catch(error => {
       console.error('Could not load community calendar:', error);
       statusEl.textContent = 'Community events are temporarily unavailable. Please check back soon.';
+      upcomingList.replaceChildren();
+      const unavailable = document.createElement('p');
+      unavailable.className = 'community-upcoming-empty';
+      unavailable.textContent = 'Events are temporarily unavailable. Please check back soon.';
+      upcomingList.append(unavailable);
     });
 </script>
