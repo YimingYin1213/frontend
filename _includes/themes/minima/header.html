@@ -32,7 +32,9 @@
                 <div class="trigger" id="site-navigation">
                     {% for item in site.safe_passage.navigation %}
                     {% unless item.class contains 'safe-passage-login' %}
-                    <a class="page-link{% if page.safe_passage and item.class %} {{ item.class }}{% endif %}" href="{% if item.url contains '://' or item.url contains 'mailto:' or item.url contains 'tel:' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label | escape }}</a>
+                    {% assign link_is_current = false %}
+                    {% if page.safe_passage and page.url == item.url %}{% assign link_is_current = true %}{% endif %}
+                    <a class="page-link{% if link_is_current and item.class %} {{ item.class }}{% endif %}" href="{% if item.url contains '://' or item.url contains 'mailto:' or item.url contains 'tel:' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if link_is_current %} aria-current="page"{% endif %}{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ item.label | escape }}</a>
                     {% endunless %}
                     {% endfor %}
                     {% assign login_item = site.safe_passage.navigation | where: "class", "safe-passage-login" | first %}

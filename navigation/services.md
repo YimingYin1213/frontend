@@ -70,6 +70,9 @@ hide_title: true
       <h2 id="services-contact-title">Connect with Safe Passage Heals</h2>
       <p>Contact the organization to ask about its services and support.</p>
     </div>
-    <a class="sp-services-contact-link" href="mailto:contact@safepassageheals.org">Contact Safe Passage Heals</a>
+    <div class="sp-services-contact-actions">
+      <a class="sp-services-program-link" href="{{ '/ask-for-program/' | relative_url }}">Ask about a program</a>
+      <a class="sp-services-contact-link" href="mailto:contact@safepassageheals.org">Contact Safe Passage Heals</a>
+    </div>
   </section>
 </main>
