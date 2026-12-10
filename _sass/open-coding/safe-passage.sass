@@ -2467,18 +2467,25 @@ body.safe-passage-site[data-theme="midnight"] .community-filter:not(.is-active)
   color: #e4d2ff
 
 body.safe-passage-site[data-theme="midnight"] .auth-main input,
-body.safe-passage-site[data-theme="midnight"] .community-calendar-search input,
-body.safe-passage-site[data-theme="midnight"] .media-field input,
-body.safe-passage-site[data-theme="midnight"] .media-field select
+body.safe-passage-site[data-theme="midnight"] .community-calendar-search input
   background: #fff !important
   color: #17131d !important
   -webkit-text-fill-color: #17131d !important
   border-color: #cbb9df
 
 body.safe-passage-site[data-theme="midnight"] .auth-main input::placeholder,
-body.safe-passage-site[data-theme="midnight"] .community-calendar-search input::placeholder,
-body.safe-passage-site[data-theme="midnight"] .media-field input::placeholder
+body.safe-passage-site[data-theme="midnight"] .community-calendar-search input::placeholder
   color: #655772 !important
+
+body.safe-passage-site[data-theme="midnight"] .media-field input,
+body.safe-passage-site[data-theme="midnight"] .media-field select
+  background: #211a2b !important
+  color: #f4effa !important
+  -webkit-text-fill-color: #f4effa !important
+  border-color: #55426b !important
+
+body.safe-passage-site[data-theme="midnight"] .media-field input::placeholder
+  color: #b7a9c5 !important
 
 body.safe-passage-site[data-theme="midnight"] .safe-passage-footer
   background: #0c0b10
@@ -3026,60 +3033,283 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .community-
   gap: 8px 12px
 
 .safe-passage-site .media-page
-  max-width: 760px
-  padding: 40px 0 72px
+  max-width: 1120px
+  padding: 48px 0 88px
 
-.safe-passage-site .media-title,
+.safe-passage-site .media-hero
+  padding: 0 0 42px
+  border-bottom: 1px solid var(--line)
+
+.safe-passage-site .media-title
+  margin: 0 0 12px
+  max-width: 720px
+  font: 500 clamp(34px, 4.2vw, 48px)/1.14 var(--serif)
+  letter-spacing: -1px
+
 .safe-passage-site .sim-title
   margin: 0 0 12px
   font: 500 clamp(30px, 4vw, 42px)/1.15 var(--serif)
   letter-spacing: -1px
 
-.safe-passage-site .media-title em
-  color: var(--purple)
-
 .safe-passage-site .media-intro
-  margin: 0 0 28px
-  color: var(--muted)
-
-.safe-passage-site .media-capability-note
+  max-width: 720px
   margin: 0 0 22px
-  padding: 10px 14px
-  border-left: 3px solid var(--purple)
-  background: var(--pale)
   color: var(--muted)
-  font-size: 13px
+  font-size: 16px
+  line-height: 1.7
+
+.safe-passage-site .media-gallery
+  padding: 42px 0 48px
+  border-bottom: 1px solid var(--line)
+
+.safe-passage-site .media-gallery-heading
+  display: flex
+  align-items: flex-end
+  justify-content: space-between
+  gap: 24px
+  margin-bottom: 20px
+
+.safe-passage-site .media-subtitle
+  margin: 0 0 7px
+  color: var(--ink)
+  font: 500 25px/1.3 var(--serif)
+
+.safe-passage-site .media-review-note
+  margin: 0
+  color: var(--muted)
+  font-size: 14px
   line-height: 1.6
+
+.safe-passage-site .media-filters
+  display: flex
+  flex-wrap: wrap
+  gap: 7px
+
+.safe-passage-site .media-filter
+  min-height: 36px
+  padding: 7px 12px
+  border: 1px solid var(--line)
+  border-radius: 4px
+  background: transparent
+  color: var(--muted)
+  font: 600 13px/1.2 var(--sans)
+  cursor: pointer
+
+.safe-passage-site .media-filter:hover,
+.safe-passage-site .media-filter:focus-visible
+  border-color: var(--purple)
+  color: var(--deep)
+
+.safe-passage-site .media-filter:focus-visible
+  outline: 3px solid rgba(104, 68, 161, .28)
+  outline-offset: 2px
+
+.safe-passage-site .media-filter.is-active
+  border-color: var(--deep)
+  background: var(--deep)
+  color: #fff
+
+body.safe-passage-site .media-filter:not(.is-active)
+  border-color: var(--line) !important
+  background-color: transparent !important
+  color: var(--muted) !important
+
+body.safe-passage-site .media-filter.is-active
+  border-color: var(--deep) !important
+  background-color: var(--deep) !important
+  color: #fff !important
+
+body.safe-passage-site .media-filter:not(.is-active):hover,
+body.safe-passage-site .media-filter:not(.is-active):focus-visible
+  border-color: var(--purple) !important
+  background-color: var(--lavender) !important
+  color: var(--deep) !important
+
+.safe-passage-site .media-gallery-empty
+  padding: 36px 24px
+  border: 1px dashed var(--line)
+  border-radius: 6px
+  background: var(--pale)
+  text-align: center
+
+.safe-passage-site .media-empty-mark
+  display: inline-flex
+  width: 38px
+  height: 38px
+  align-items: center
+  justify-content: center
+  margin-bottom: 8px
+  border-radius: 50%
+  background: var(--lavender)
+  color: var(--deep)
+
+.safe-passage-site .media-gallery-empty h3
+  margin: 0 0 8px
+  color: var(--ink)
+  font: 500 19px/1.4 var(--serif)
+
+.safe-passage-site .media-gallery-empty p
+  max-width: 560px
+  margin: 0 auto 13px
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.65
+
+.safe-passage-site .media-gallery-empty a,
+.safe-passage-site .media-guidelines a,
+.safe-passage-site .media-capability-note a
+  color: var(--deep)
+  font-weight: 700
+  text-underline-offset: 3px
+
+.safe-passage-site .media-share-grid
+  display: grid
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr)
+  align-items: start
+  gap: 36px
+  padding-top: 48px
+
+.safe-passage-site .media-guidelines
+  padding: 8px 0 8px 20px
+  border-left: 3px solid var(--purple)
+
+.safe-passage-site .media-guidelines > p:not(.eyebrow)
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.7
+
+.safe-passage-site .media-guidelines ul
+  display: grid
+  gap: 10px
+  margin: 18px 0
+  padding-left: 20px
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.65
 
 .safe-passage-site .media-card
   padding: 26px 28px
   border: 1px solid var(--line)
-  border-radius: 12px
+  border-radius: 8px
   background: #fff
-  box-shadow: 0 6px 20px rgba(59, 39, 82, .05)
+  box-shadow: 0 4px 16px rgba(59, 39, 82, .05)
+
+.safe-passage-site .media-form-heading
+  margin-bottom: 18px
+
+.safe-passage-site .media-form-heading p
+  margin: 0
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.6
+
+.safe-passage-site .media-capability-note
+  margin: 0 0 22px
+  padding: 12px 14px
+  border-left: 3px solid var(--purple)
+  background: var(--pale)
+  color: var(--muted)
+  font-size: 13px
+  line-height: 1.65
 
 .safe-passage-site .media-field
   display: flex
   flex-direction: column
-  gap: 6px
-  margin-bottom: 18px
+  gap: 7px
+  margin-bottom: 16px
+
+.safe-passage-site .media-field[hidden]
+  display: none
 
 .safe-passage-site .media-field label
-  color: var(--muted)
-  font-size: 12px
+  color: var(--ink)
+  font-size: 13px
   font-weight: 700
-  letter-spacing: 1px
-  text-transform: uppercase
 
 .safe-passage-site .media-field input,
-.safe-passage-site .media-field select
-  padding: 12px 14px
+.safe-passage-site .media-field select,
+.safe-passage-site .media-field textarea
+  width: 100%
+  min-height: 46px
+  padding: 11px 13px
   border: 1px solid var(--line)
-  border-radius: 12px
+  border-radius: 4px
+  background: #fff
+  color: var(--ink)
+  font: 400 14px/1.5 var(--sans)
+
+.safe-passage-site .media-field textarea
+  min-height: 100px
+  resize: vertical
+
+.safe-passage-site .media-field input[type="file"]
+  padding: 8px
+  font-size: 13px
+
+.safe-passage-site .media-field input[type="file"]::file-selector-button
+  margin-right: 10px
+  padding: 7px 10px
+  border: 1px solid var(--line)
+  border-radius: 3px
   background: var(--pale)
   color: var(--ink)
-  font: inherit
-  font-size: 15px
+  font: 600 12px var(--sans)
+  cursor: pointer
+
+.safe-passage-site .media-field input:focus-visible,
+.safe-passage-site .media-field select:focus-visible,
+.safe-passage-site .media-field textarea:focus-visible,
+.safe-passage-site .media-consent input:focus-visible
+  outline: 3px solid rgba(104, 68, 161, .3)
+  outline-offset: 2px
+  border-color: var(--purple)
+
+.safe-passage-site .media-field input[aria-invalid="true"],
+.safe-passage-site .media-field select[aria-invalid="true"],
+.safe-passage-site .media-field textarea[aria-invalid="true"],
+.safe-passage-site .media-consent input[aria-invalid="true"]
+  border-color: #b3261e
+
+.safe-passage-site .media-field-help,
+.safe-passage-site .media-field-error
+  margin: 0
+  font-size: 12px
+  line-height: 1.5
+
+.safe-passage-site .media-field-help
+  color: var(--muted)
+
+.safe-passage-site .media-field-error
+  color: #a3211a
+
+.safe-passage-site .media-optional
+  color: var(--muted)
+  font-weight: 400
+
+.safe-passage-site .media-consent-field
+  margin: 20px 0
+  padding-top: 16px
+  border-top: 1px solid var(--line)
+
+.safe-passage-site .media-consent
+  display: grid
+  grid-template-columns: 19px minmax(0, 1fr)
+  align-items: start
+  gap: 10px
+  color: var(--ink)
+  font-size: 13px
+  line-height: 1.6
+  cursor: pointer
+
+.safe-passage-site .media-consent input
+  width: 17px
+  height: 17px
+  margin: 2px 0 0
+  accent-color: var(--deep)
+
+.safe-passage-site .media-consent-field .media-field-error
+  margin: 6px 0 0 29px
+  color: #a3211a
 
 .safe-passage-site .media-card .button
   border: 0
@@ -3090,10 +3320,10 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .community-
   cursor: not-allowed
 
 .safe-passage-site .media-message
-  min-height: 1.4em
-  margin: 14px 0 0
+  min-height: 1.5em
+  margin: 12px 0 0
   font-size: 14px
-  font-weight: 600
+  line-height: 1.6
 
 .safe-passage-site .media-message.ok
   color: #2e7d4f
@@ -3101,67 +3331,30 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-calendar .community-
 .safe-passage-site .media-message.bad
   color: #b3261e
 
-.safe-passage-site .media-review-heading
-  display: flex
-  align-items: flex-end
-  justify-content: space-between
-  gap: 18px
-  margin: 38px 0 12px
+.safe-passage-site .media-spinner
+  display: inline-block
+  width: 14px
+  height: 14px
+  margin-left: 8px
+  border: 2px solid rgba(255, 255, 255, .45)
+  border-top-color: #fff
+  border-radius: 50%
+  vertical-align: -2px
+  animation: media-spin .7s linear infinite
 
-.safe-passage-site .media-subtitle
-  margin: 0 0 6px
-  font: 500 24px var(--serif)
+.safe-passage-site .media-spinner[hidden]
+  display: none
 
-.safe-passage-site .media-review-note
-  max-width: 580px
-  margin: 0
-  color: var(--muted)
-  font-size: 13px
-  line-height: 1.55
+@keyframes media-spin
+  to
+    transform: rotate(360deg)
 
-.safe-passage-site .media-pending
-  margin: 0
-  padding: 0
-  list-style: none
+@media (max-width: 900px)
+  .safe-passage-site .media-share-grid
+    grid-template-columns: minmax(0, 1fr)
 
-.safe-passage-site .media-pending li
-  display: grid
-  grid-template-columns: minmax(0, 1fr) auto auto
-  align-items: center
-  gap: 12px
-  margin: 8px 0
-  padding: 14px 16px
-  border: 1px solid var(--line)
-  border-radius: 8px
-  background: var(--pale)
-
-.safe-passage-site .media-submission-title
-  min-width: 0
-  color: var(--ink)
-  font-size: 14px
-  font-weight: 600
-  overflow-wrap: anywhere
-
-.safe-passage-site .media-tag
-  color: var(--purple)
-  font-size: 11px
-  font-weight: 700
-  letter-spacing: 1px
-  text-transform: uppercase
-
-.safe-passage-site .media-status-badge
-  display: inline-flex
-  align-items: center
-  justify-content: center
-  min-height: 26px
-  padding: 4px 9px
-  border: 1px solid #d8cce5
-  border-radius: 999px
-  background: #f5f0fa
-  color: #46296f
-  font-size: 11px
-  font-weight: 700
-  white-space: nowrap
+  .safe-passage-site .media-guidelines
+    max-width: 760px
 
 .safe-passage-site .sim-page
   max-width: 760px
@@ -3210,14 +3403,54 @@ body.safe-passage-site[data-theme="midnight"] .media-card
   background: #17131d
 
 body.safe-passage-site[data-theme="midnight"] .media-capability-note,
-body.safe-passage-site[data-theme="midnight"] .media-status-badge,
+body.safe-passage-site[data-theme="midnight"] .media-gallery-empty,
 body.safe-passage-site[data-theme="midnight"] .sim-support-note
   background: #211a2b
   border-color: #55426b
   color: #e4d2ff
 
-body.safe-passage-site[data-theme="midnight"] .media-submission-title,
-body.safe-passage-site[data-theme="midnight"] .media-tag,
+body.safe-passage-site[data-theme="midnight"] .media-field input,
+body.safe-passage-site[data-theme="midnight"] .media-field select,
+body.safe-passage-site[data-theme="midnight"] .media-field textarea
+  border-color: #55426b
+  background: #211a2b
+  color: #f4effa
+
+body.safe-passage-site[data-theme="midnight"] .media-field input::placeholder,
+body.safe-passage-site[data-theme="midnight"] .media-field textarea::placeholder
+  color: #b7a9c5
+
+body.safe-passage-site[data-theme="midnight"] .media-field input[type="file"]::file-selector-button
+  border-color: #55426b
+  background: #332345
+  color: #f4effa
+
+body.safe-passage-site[data-theme="midnight"] .media-filter
+  border-color: #55426b
+  color: #e4d2ff
+
+body.safe-passage-site[data-theme="midnight"] .media-filter:not(.is-active)
+  border-color: #55426b !important
+  background-color: #211a2b !important
+  color: #e4d2ff !important
+
+body.safe-passage-site[data-theme="midnight"] .media-filter.is-active
+  border-color: #8062a7
+  background: #573486
+  color: #fff
+
+body.safe-passage-site[data-theme="midnight"] .media-filter:not(.is-active):hover,
+body.safe-passage-site[data-theme="midnight"] .media-filter:not(.is-active):focus-visible
+  border-color: #8062a7 !important
+  background-color: #332345 !important
+  color: #f4effa !important
+
+body.safe-passage-site[data-theme="midnight"] .media-empty-mark
+  background: #332345
+  color: #e4d2ff
+
+body.safe-passage-site[data-theme="midnight"] .media-gallery-empty h3,
+body.safe-passage-site[data-theme="midnight"] .media-consent,
 body.safe-passage-site[data-theme="midnight"] .sim-support-note h2,
 body.safe-passage-site[data-theme="midnight"] .sim-support-note p,
 body.safe-passage-site[data-theme="midnight"] .sim-support-note a,
@@ -3225,22 +3458,60 @@ body.safe-passage-site[data-theme="midnight"] .sim-page-actions a,
 body.safe-passage-site[data-theme="midnight"] .standalone-signup-login a
   color: #f4effa
 
+body.safe-passage-site[data-theme="midnight"] .media-gallery-empty a,
+body.safe-passage-site[data-theme="midnight"] .media-guidelines a,
+body.safe-passage-site[data-theme="midnight"] .media-capability-note a
+  color: #d7c1f2
+
+body.safe-passage-site[data-theme="midnight"] .media-field-error,
+body.safe-passage-site[data-theme="midnight"] .media-consent-field .media-field-error
+  color: #ffb4ab
+
+body.safe-passage-site[data-theme="midnight"] .media-message.ok
+  color: #a7d6ad
+
+body.safe-passage-site[data-theme="midnight"] .media-message.bad
+  color: #ffb4ab
+
 body.safe-passage-site[data-theme="midnight"] .safe-passage-auth .signup-message:not(.error)
   color: #a7d6ad
 
+@media (max-width: 760px)
+  .safe-passage-site .media-gallery-heading
+    align-items: flex-start
+    flex-direction: column
+    gap: 16px
+
 @media (max-width: 560px)
+  .safe-passage-site .media-page
+    padding: 34px 0 64px
+
+  .safe-passage-site .media-hero
+    padding-bottom: 32px
+
+  .safe-passage-site .media-gallery
+    padding: 32px 0 36px
+
+  .safe-passage-site .media-filters
+    width: 100%
+
+  .safe-passage-site .media-filter
+    flex: 1 1 auto
+    padding-right: 8px
+    padding-left: 8px
+
+  .safe-passage-site .media-gallery-empty
+    padding: 28px 18px
+
+  .safe-passage-site .media-share-grid
+    gap: 26px
+    padding-top: 34px
+
+  .safe-passage-site .media-guidelines
+    padding-left: 15px
+
   .safe-passage-site .media-card
     padding: 22px 18px
-
-  .safe-passage-site .media-pending li
-    grid-template-columns: minmax(0, 1fr) auto
-
-  .safe-passage-site .media-pending li .media-status-badge
-    grid-column: 1 / -1
-    justify-self: start
-
-  .safe-passage-site .media-review-heading
-    align-items: flex-start
 
   .safe-passage-site .sim-support-note
     padding: 15px 16px
