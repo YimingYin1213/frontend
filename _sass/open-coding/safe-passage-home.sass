@@ -1,4 +1,4 @@
-/* Homepage story and event grid overrides. */
+/* Safe Passage public-page content styles. */
 .sp-about-page
   padding-top: 56px
   padding-bottom: 42px
@@ -30,59 +30,121 @@
   line-height: 1.8
 
 .sp-services-grid
-  display: grid
-  grid-template-columns: repeat(3, minmax(0, 1fr))
-  align-items: stretch
-  gap: 24px
+  margin: 0
 
 .sp-service-card
+  display: flex
+  flex-direction: column
   min-width: 0
-  overflow: hidden
-  border: 1px solid var(--line)
-  border-radius: 22px
-  background: var(--white)
-  box-shadow: 0 14px 35px rgba(57, 35, 80, .07)
 
 .sp-service-card > img
   display: block
   width: 100%
-  height: 220px
+  aspect-ratio: 4 / 3
+  margin-bottom: 16px
   object-fit: cover
   background: var(--lavender)
 
-.sp-service-copy
-  padding: 24px
-
 .sp-service-number
-  margin: 0 0 10px
+  margin: 0 0 7px
   color: var(--purple)
   font-size: 11px
   font-weight: 700
   letter-spacing: .16em
 
-.sp-service-copy h2
-  margin: 0 0 12px
+.sp-service-card h2
+  margin: 0 0 10px
   color: var(--ink)
-  font: 700 22px/1.3 var(--serif)
+  font: 600 clamp(20px, 2vw, 25px)/1.3 var(--serif)
 
-.sp-service-copy > p:not(.sp-service-number)
+.sp-service-card > p:not(.sp-service-number)
+  margin: 0 0 12px
   color: var(--muted)
   font-size: 14px
   line-height: 1.75
 
-.sp-service-copy .sp-service-summary
-  margin: 0 0 12px
+.sp-service-card .sp-service-summary
+  margin-bottom: 10px
   color: var(--deep)
   font-weight: 600
 
-body.safe-passage-site[data-theme="midnight"] .sp-service-card
-  border-color: var(--line)
-  background: #17131d
+.sp-services-contact
+  display: flex
+  align-items: center
+  justify-content: space-between
+  gap: 28px
+  margin-top: 40px
+  padding: 26px 0
+  border-top: 1px solid var(--line)
 
-body.safe-passage-site[data-theme="midnight"] .sp-service-copy h2
+.sp-services-contact h2
+  margin: 0
+  color: var(--ink)
+  font: 600 clamp(22px, 2.8vw, 30px)/1.3 var(--serif)
+
+.sp-services-contact > div > p:last-child
+  margin: 8px 0 0
+  color: var(--muted)
+  line-height: 1.7
+
+.sp-services-contact-link
+  display: inline-flex
+  min-height: 44px
+  flex: 0 0 auto
+  align-items: center
+  padding: 10px 16px
+  background: var(--deep)
+  color: #fff
+  font-size: 13px
+  font-weight: 600
+  text-decoration: none
+
+.sp-services-contact-link:hover
+  background: var(--purple)
+
+body.safe-passage-site[data-theme="midnight"] .sp-services-contact-link
+  background: #6844a1
+
+body.safe-passage-site[data-theme="midnight"] .sp-services-contact-link:hover
+  background: #573486
+
+.ocs-impact-band
+  display: grid
+  grid-template-columns: repeat(2, minmax(0, 1fr))
+  gap: 32px
+  width: 100%
+  margin: -24px 0 76px
+  padding: 24px 0
+  border-top: 1px solid var(--line)
+  border-bottom: 1px solid var(--line)
+
+.ocs-impact-band > div
+  padding-left: 20px
+  border-left: 3px solid var(--purple)
+
+.ocs-impact-band .eyebrow
+  margin: 0 0 6px
+  color: var(--purple)
+  font-size: 11px
+  font-weight: 700
+  letter-spacing: .12em
+  text-transform: uppercase
+
+.ocs-impact-band strong
+  display: block
+  color: var(--ink)
+  font: 600 clamp(28px, 3.5vw, 40px)/1.1 var(--serif)
+
+.ocs-impact-band div > p:last-child
+  margin: 8px 0 0
+  color: var(--muted)
+  font-size: 13px
+  line-height: 1.65
+
+body.safe-passage-site[data-theme="midnight"] .sp-service-card h2
   color: var(--ink)
 
-body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summary
+body.safe-passage-site[data-theme="midnight"] .sp-service-card .sp-service-summary
   color: #d7c3ef
 
 .ocs-about-hero
@@ -90,11 +152,11 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
   grid-template-columns: minmax(0, 1.1fr) minmax(250px, .7fr)
   align-items: center
   gap: clamp(32px, 6vw, 76px)
-  max-width: 1120px
-  margin: 0 auto 76px
+  width: 100%
+  margin: 0 0 76px
   padding: clamp(28px, 5vw, 58px)
   border: 1px solid #443653
-  border-radius: 12px
+  border-radius: 10px
   background: #17131d
   color: #f4effa
 
@@ -133,8 +195,44 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
   padding-left: 18px
   border-left: 2px solid #9a72ce
 
+.ocs-about-actions
+  display: flex
+  flex-wrap: wrap
+  gap: 10px
+  margin-top: 26px
+
+.ocs-about-actions a
+  display: inline-flex
+  min-height: 44px
+  align-items: center
+  justify-content: center
+  padding: 10px 16px
+  border: 1px solid rgba(244, 239, 250, .55)
+  border-radius: 4px
+  color: #f4effa
+  font-size: 13px
+  font-weight: 600
+  text-decoration: none
+  transition: background-color .18s ease, border-color .18s ease
+
+.ocs-about-actions a:hover
+  border-color: #c5a5f2
+  background: rgba(197, 165, 242, .12)
+
+.ocs-about-actions .ocs-about-action-primary
+  border-color: #c5a5f2
+  background: #c5a5f2
+  color: #24172f
+
+.ocs-about-actions .ocs-about-action-primary:hover
+  border-color: #d7c3ef
+  background: #d7c3ef
+
 .ocs-about-section
-  margin: 0 0 78px
+  margin: 0 0 88px
+
+.sp-about-page [id]
+  scroll-margin-top: 116px
 
 .ocs-about-heading
   margin: 0 0 26px
@@ -156,11 +254,13 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
   display: block
   width: 100%
   aspect-ratio: 4 / 5
-  border: 1px solid rgba(255, 255, 255, .16)
-  border-radius: 6px
-  background: #fff
+  padding: 6px
+  border: 1px solid #cbb9df
+  border-radius: 8px
+  background: #eee7f7
+  box-shadow: 0 10px 24px rgba(104, 68, 161, .16)
   object-fit: cover
-  object-position: center 22%
+  object-position: center
 
 .ocs-about-photo figcaption
   display: flex
@@ -179,13 +279,26 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
 
 .ocs-founder-note
   display: grid
-  grid-template-columns: minmax(150px, .55fr) minmax(0, 1fr)
-  gap: 28px
-  max-width: 760px
+  grid-template-columns: minmax(120px, 160px) minmax(150px, 220px) minmax(0, 1fr)
+  align-items: center
+  gap: 24px
+  width: 100%
   margin: 0 0 30px
   padding: 18px 0
   border-top: 1px solid var(--line)
   border-bottom: 1px solid var(--line)
+
+.ocs-founder-note > img
+  display: block
+  width: 100%
+  max-width: 160px
+  aspect-ratio: 4 / 5
+  padding: 5px
+  border: 1px solid #cbb9df
+  border-radius: 6px
+  background: #eee7f7
+  object-fit: cover
+  object-position: center top
 
 .ocs-founder-note h3
   margin: 0
@@ -214,9 +327,10 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
   display: block
   width: 100%
   aspect-ratio: 4 / 5
-  border: 1px solid var(--line)
-  border-radius: 4px
-  background: #fff
+  padding: 5px
+  border: 1px solid #cbb9df
+  border-radius: 6px
+  background: #eee7f7
   object-fit: cover
   object-position: center top
 
@@ -242,6 +356,18 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
   font-size: 14px
   line-height: 1.75
 
+.ocs-profile-card-compact
+  grid-template-columns: minmax(88px, 112px) minmax(0, 1fr)
+  gap: 16px
+
+.ocs-profile-card-compact .ocs-profile-copy h3
+  font-size: 17px
+
+.ocs-profile-card-compact .ocs-profile-copy > p:not(.ocs-profile-role)
+  min-height: 3.3em
+  font-size: 13px
+  line-height: 1.65
+
 .ocs-directors
   margin-top: 44px
 
@@ -252,40 +378,21 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
 
 .ocs-director-list
   display: grid
-  grid-template-columns: repeat(3, minmax(0, 1fr))
-  gap: 0 28px
+  grid-template-columns: repeat(6, minmax(0, 1fr))
+  gap: 20px 24px
   margin: 0
   padding: 0
   list-style: none
 
 .ocs-director-list li
-  display: grid
-  grid-template-columns: minmax(76px, 96px) minmax(0, 1fr)
-  align-items: start
-  gap: 14px
-  padding: 16px 0
-  border-top: 1px solid var(--line)
+  grid-column: span 2
+  min-height: 100%
 
-.ocs-director-list img
-  display: block
-  width: 100%
-  aspect-ratio: 4 / 5
-  border: 1px solid var(--line)
-  border-radius: 4px
-  background: #fff
-  object-fit: cover
-  object-position: center top
+.ocs-director-list li:nth-child(4)
+  grid-column: 2 / span 2
 
-.ocs-director-list h4
-  margin: 0 0 6px
-  color: var(--ink)
-  font: 700 17px/1.35 var(--serif)
-
-.ocs-director-list p
-  margin: 0
-  color: var(--muted)
-  font-size: 13px
-  line-height: 1.65
+.ocs-director-list li:nth-child(5)
+  grid-column: 4 / span 2
 
 .ocs-social-links a,
 .ocs-about-links > div > a,
@@ -301,14 +408,14 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
 .ocs-timeline
   margin: 0
   padding: 0 0 0 30px
-  border-left: 1px solid var(--line)
+  border-left: 1px solid #cbb9df
   list-style: none
 
 .ocs-timeline-item
   position: relative
   display: grid
-  grid-template-columns: minmax(130px, .45fr) minmax(0, 1fr)
-  gap: 28px
+  grid-template-columns: minmax(180px, 210px) minmax(0, 1fr)
+  gap: 24px
   padding: 0 0 28px
 
 .ocs-timeline-item:last-child
@@ -317,9 +424,9 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
 .ocs-timeline-item::before
   position: absolute
   top: 5px
-  left: -35px
-  width: 9px
-  height: 9px
+  left: -37px
+  width: 12px
+  height: 12px
   border: 2px solid var(--pale)
   border-radius: 50%
   background: var(--purple)
@@ -362,33 +469,54 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
 
 .ocs-mission-copy .ocs-mission-intro
   margin-top: 0
-  color: var(--ink)
-  font: 500 clamp(19px, 2.3vw, 25px)/1.55 var(--serif)
+  margin-bottom: 16px
+  color: var(--muted)
+  font-size: 14px
+  line-height: 1.75
 
 .ocs-mission-themes
   display: grid
   grid-template-columns: repeat(2, minmax(0, 1fr))
-  gap: 8px 20px
-  margin: 14px 0 0
+  gap: 12px
+  margin: 0
   padding: 0
   list-style: none
 
 .ocs-mission-themes li
-  padding: 10px 0
-  border-bottom: 1px solid var(--line)
+  display: grid
+  grid-template-columns: 28px minmax(0, 1fr)
+  align-items: start
+  gap: 12px
+  min-height: 104px
+  padding: 16px
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: var(--pale)
+
+.ocs-mission-themes svg
+  width: 24px
+  height: 24px
   color: var(--purple)
-  font-size: 13px
-  font-weight: 600
+
+.ocs-mission-themes h3
+  margin: 0 0 5px
+  color: var(--ink)
+  font: 700 16px/1.35 var(--serif)
+
+.ocs-mission-themes li p
+  margin: 0
+  color: var(--muted)
+  font-size: 12px
+  line-height: 1.6
 
 .ocs-get-involved
   display: grid
-  grid-template-columns: minmax(0, 1.1fr) minmax(240px, .9fr)
-  align-items: center
-  gap: 32px
+  grid-template-columns: minmax(0, 1fr)
+  gap: 26px
   margin: 0 0 62px
   padding: clamp(28px, 4.5vw, 48px)
   border: 1px solid var(--line)
-  border-left: 4px solid var(--purple)
+  border-radius: 10px
   background: var(--pale)
 
 .ocs-get-involved h2
@@ -403,27 +531,68 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-copy .sp-service-summa
 
 .ocs-get-involved-actions
   display: grid
-  justify-items: start
-  gap: 12px
+  grid-template-columns: repeat(3, minmax(0, 1fr))
+  gap: 14px
 
 .ocs-get-involved-actions a
+  display: flex
+  min-height: 140px
+  flex-direction: column
+  align-items: flex-start
+  justify-content: space-between
+  gap: 12px
+  padding: 18px
+  border: 1px solid var(--line)
+  border-radius: 6px
+  background: var(--white)
+  color: var(--ink)
+  text-decoration: none
+  transition: border-color .18s ease, background-color .18s ease
+
+.ocs-get-involved-actions a:hover
+  border-color: var(--purple)
+  background: var(--lavender)
+
+.ocs-get-involved-actions a span
+  color: var(--muted)
+  font-size: 12px
+  line-height: 1.5
+
+.ocs-get-involved-actions a strong
   color: var(--purple)
-  font-size: 13px
-  font-weight: 600
-  text-underline-offset: 3px
+  font: 700 19px/1.3 var(--serif)
 
 .ocs-get-involved-actions .ocs-involved-primary
-  display: inline-flex
-  min-height: 44px
-  align-items: center
-  padding: 10px 16px
-  border-radius: 4px
   background: var(--deep)
   color: #fff
-  text-decoration: none
+
+.ocs-get-involved-actions .ocs-involved-primary:hover
+  background: #573486
 
 body.safe-passage-site[data-theme="midnight"] .ocs-get-involved-actions .ocs-involved-primary
   background: #6844a1
+
+body.safe-passage-site[data-theme="midnight"] .ocs-get-involved-actions .ocs-involved-primary:hover
+  background: #573486
+
+.ocs-get-involved-actions .ocs-involved-primary span,
+.ocs-get-involved-actions .ocs-involved-primary strong
+  color: #fff
+
+.ocs-get-involved-actions .ocs-involved-hotline
+  border-color: #8c4c36
+  background: #8c4c36
+
+.ocs-get-involved-actions .ocs-involved-hotline:hover
+  border-color: #693728
+  background: #693728
+
+.ocs-get-involved-actions .ocs-involved-hotline span,
+.ocs-get-involved-actions .ocs-involved-hotline strong
+  color: #fff
+
+.ocs-get-involved-actions .ocs-involved-hotline strong
+  font-size: 17px
 
 .ocs-about-links
   display: grid
@@ -471,13 +640,13 @@ body.safe-passage-site[data-theme="midnight"] .ocs-profile-copy h3,
 body.safe-passage-site[data-theme="midnight"] .ocs-timeline-item h3,
 body.safe-passage-site[data-theme="midnight"] .ocs-founder-note h3,
 body.safe-passage-site[data-theme="midnight"] .ocs-directors > h3,
-body.safe-passage-site[data-theme="midnight"] .ocs-director-list h4,
 body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
   color: var(--ink)
 
+body.safe-passage-site[data-theme="midnight"] .ocs-timeline
+  border-color: #68567d
+
 @media (max-width: 900px)
-  .sp-services-grid
-    grid-template-columns: repeat(2, minmax(0, 1fr))
   .ocs-about-links
     grid-template-columns: repeat(2, minmax(0, 1fr))
   .ocs-about-hero
@@ -485,7 +654,13 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
   .ocs-profile-card
     grid-template-columns: minmax(110px, 140px) minmax(0, 1fr)
   .ocs-director-list
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-columns: repeat(4, minmax(0, 1fr))
+  .ocs-director-list li:nth-child(4)
+    grid-column: span 2
+  .ocs-director-list li:nth-child(5)
+    grid-column: 1 / -1
+    width: calc(50% - 12px)
+    justify-self: center
 
 @media (max-width: 560px)
   .sp-about-page
@@ -495,11 +670,14 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
     padding-bottom: 56px
   .sp-services-hero
     margin-bottom: 28px
-  .sp-services-grid
-    grid-template-columns: minmax(0, 1fr)
+  .sp-services-contact
+    align-items: flex-start
+    flex-direction: column
     gap: 18px
-  .sp-service-card > img
-    height: 230px
+  .ocs-impact-band
+    grid-template-columns: minmax(0, 1fr)
+    gap: 24px
+    margin: -12px auto 56px
   .ocs-about-hero
     grid-template-columns: minmax(0, 1fr)
     gap: 26px
@@ -509,10 +687,10 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
     font-size: clamp(32px, 9vw, 42px)
   .ocs-about-photo
     width: min(100%, 340px)
-  .ocs-about-photo img
-    aspect-ratio: 4 / 4.5
   .ocs-about-section
-    margin-bottom: 58px
+    margin-bottom: 68px
+  .sp-about-page [id]
+    scroll-margin-top: 92px
   .ocs-timeline
     padding-left: 22px
   .ocs-timeline-item
@@ -525,6 +703,8 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
   .ocs-get-involved
     grid-template-columns: minmax(0, 1fr)
     gap: 20px
+  .ocs-get-involved-actions
+    grid-template-columns: minmax(0, 1fr)
   .ocs-mission-themes
     gap: 4px 16px
   .ocs-people-grid
@@ -532,9 +712,19 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
     gap: 22px
   .ocs-director-list
     grid-template-columns: minmax(0, 1fr)
+  .ocs-director-list li
+    grid-column: auto
+  .ocs-director-list li:nth-child(4),
+  .ocs-director-list li:nth-child(5)
+    grid-column: auto
+  .ocs-director-list li:nth-child(5)
+    width: auto
+    justify-self: stretch
   .ocs-founder-note
     grid-template-columns: minmax(0, 1fr)
     gap: 8px
+  .ocs-founder-note > img
+    max-width: 160px
   .ocs-profile-card
     grid-template-columns: minmax(96px, 120px) minmax(0, 1fr)
     gap: 16px
@@ -567,9 +757,6 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
   margin-left: 4px
   padding-left: 12px
   border-left: 1px solid var(--line)
-
-.safe-passage-site .safe-passage-theme-control
-  font-size: 10px
 
 @media (max-width: 700px)
   .safe-passage-site .site-nav .page-link[href*="thehotline.org"]
@@ -797,10 +984,7 @@ body.safe-passage-site[data-theme="midnight"] .ocs-about-links h3
 .safe-passage-landing .site-nav .safe-passage-cta:hover
   background: var(--landing-control-hover)
 
-.safe-passage-landing .safe-passage-theme-control
-  color: var(--landing-ink)
-
-.safe-passage-landing .safe-passage-theme-control select
+.safe-passage-landing .safe-passage-theme-toggle
   border-color: var(--landing-line)
   background: var(--landing-surface)
   color: var(--landing-ink)
@@ -1360,10 +1544,7 @@ body.safe-passage-landing[data-theme="midnight"] .scroll-cue
 body.safe-passage-landing[data-theme="midnight"] .site-nav .page-link
   color: var(--landing-ink)
 
-body.safe-passage-landing[data-theme="midnight"] .safe-passage-theme-control
-  color: var(--landing-ink)
-
-body.safe-passage-landing[data-theme="midnight"] .safe-passage-theme-control select
+body.safe-passage-landing[data-theme="midnight"] .safe-passage-theme-toggle
   border-color: var(--landing-line)
   background: var(--landing-surface)
   color: var(--landing-ink)

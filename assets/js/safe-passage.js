@@ -1,7 +1,7 @@
 (function () {
   const body = document.body;
   const isSafePassage = body.classList.contains('safe-passage-site');
-  const themePicker = document.getElementById('safe-passage-theme');
+  const themeToggle = document.getElementById('safe-passage-theme-toggle');
   let selectedTheme = 'purple';
   if (isSafePassage) {
     try {
@@ -12,11 +12,19 @@
     if (selectedTheme !== 'light' && selectedTheme !== 'midnight') selectedTheme = 'light';
   }
   body.dataset.theme = selectedTheme;
-  if (themePicker) {
-    themePicker.value = selectedTheme;
-    themePicker.addEventListener('change', () => {
-      selectedTheme = themePicker.value;
+  if (themeToggle) {
+    const updateThemeToggle = () => {
+      const isMidnight = selectedTheme === 'midnight';
+      const nextTheme = isMidnight ? 'light' : 'dark';
+      themeToggle.setAttribute('aria-pressed', String(isMidnight));
+      themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
+      themeToggle.title = `Switch to ${nextTheme} theme`;
+    };
+    updateThemeToggle();
+    themeToggle.addEventListener('click', () => {
+      selectedTheme = selectedTheme === 'midnight' ? 'light' : 'midnight';
       body.dataset.theme = selectedTheme;
+      updateThemeToggle();
       try { localStorage.setItem('safePassageTheme', selectedTheme); } catch (_) { /* Storage may be disabled. */ }
     });
   }

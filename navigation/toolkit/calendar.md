@@ -82,11 +82,23 @@ hide_title: true
   let selectedCategory = 'all';
   let calendar;
   let activeEvent;
+  let eventReturnFocus;
+  let savedEventIds;
+  let savedStorageUnavailable = false;
   let selectedMonth = '';
 
   function getSavedEvents() {
-    try { return new Set(JSON.parse(localStorage.getItem(savedKey) || '[]')); }
-    catch (_) { return new Set(); }
+    if (savedStorageUnavailable && savedEventIds) return new Set(savedEventIds);
+    try {
+      const saved = JSON.parse(localStorage.getItem(savedKey) || '[]');
+      if (!Array.isArray(saved)) throw new Error('Saved events are not stored as a list.');
+      savedEventIds = new Set(saved.map(String));
+    } catch (error) {
+      console.error('Could not read saved community events:', error);
+      savedEventIds = new Set();
+      savedStorageUnavailable = true;
+    }
+    return new Set(savedEventIds);
   }
 
   function parseEventDate(value) {
@@ -97,8 +109,17 @@ hide_title: true
   }
 
   function setSavedEvents(saved) {
-    localStorage.setItem(savedKey, JSON.stringify([...saved]));
-    document.getElementById('savedEventCount').textContent = saved.size;
+    savedEventIds = new Set(saved);
+    try {
+      localStorage.setItem(savedKey, JSON.stringify([...savedEventIds]));
+    } catch (error) {
+      console.error('Could not save community events in this browser:', error);
+      savedStorageUnavailable = true;
+    }
+    document.getElementById('savedEventCount').textContent = savedEventIds.size;
+    if (savedStorageUnavailable) {
+      statusEl.textContent = 'Saved events may only be available until this page is closed.';
+    }
   }
 
   function categoryFor(event) {
@@ -173,7 +194,7 @@ hide_title: true
       details.textContent = 'View details →';
       details.addEventListener('click', () => {
         const calendarEvent = calendar.getEventById(event.id);
-        if (calendarEvent) openEvent(calendarEvent);
+        if (calendarEvent) openEvent(calendarEvent, details);
       });
       item.append(date, title, description, details);
       upcomingList.append(item);
@@ -186,6 +207,9 @@ hide_title: true
     calendar.addEventSource(visibleEvents());
     const shown = visibleEvents().length;
     statusEl.textContent = shown ? `${shown} ${shown === 1 ? 'event' : 'events'} shown` : 'No events match these filters yet.';
+    if (savedStorageUnavailable) {
+      statusEl.textContent += ' Saved events may only be available until this page is closed.';
+    }
     renderUpcomingEvents();
   }
 
@@ -195,8 +219,9 @@ hide_title: true
       : { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }).format(date);
   }
 
-  function openEvent(event) {
+  function openEvent(event, trigger = document.activeElement) {
     activeEvent = event;
+    eventReturnFocus = trigger instanceof HTMLElement ? trigger : null;
     document.getElementById('communityEventCategory').textContent = event.extendedProps.categoryLabel;
     document.getElementById('communityEventTitle').textContent = event.title;
     const dateText = displayDate(event.start, event.extendedProps.hasTime);
@@ -226,15 +251,22 @@ hide_title: true
   function closeEvent() {
     modal.hidden = true;
     activeEvent = null;
+    if (eventReturnFocus?.isConnected) eventReturnFocus.focus();
+    else searchEl.focus();
+    eventReturnFocus = null;
   }
 
   function downloadEvent(event) {
     const toICS = date => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const toICSDate = date => `${date.getFullYear()}${String(date.getMonth() + 1).padStart(2, '0')}${String(date.getDate()).padStart(2, '0')}`;
     const escapeICS = value => String(value || '').replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/,/g, '\\,').replace(/;/g, '\\;');
+    const start = event.extendedProps.hasTime
+      ? `DTSTART:${toICS(event.start)}`
+      : `DTSTART;VALUE=DATE:${toICSDate(event.start)}`;
     const body = [
       'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Safe Passage Heals//Community Calendar//EN',
       'BEGIN:VEVENT', `UID:${escapeICS(event.id)}@safepassageheals.org`, `DTSTAMP:${toICS(new Date())}`,
-      `DTSTART:${toICS(event.start)}`, `SUMMARY:${escapeICS(event.title)}`,
+      start, `SUMMARY:${escapeICS(event.title)}`,
       `DESCRIPTION:${escapeICS(event.extendedProps.description)}`, 'END:VEVENT', 'END:VCALENDAR'
     ].join('\r\n');
     const link = document.createElement('a');
@@ -260,7 +292,7 @@ hide_title: true
       upcomingMonth.textContent = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(monthStart);
       renderUpcomingEvents();
     },
-    eventClick(info) { openEvent(info.event); },
+    eventClick(info) { openEvent(info.event, info.el); },
     eventDidMount(info) { info.el.title = info.event.extendedProps.description || info.event.title; }
   });
   calendar.render();
@@ -291,7 +323,26 @@ hide_title: true
   });
   document.getElementById('closeCommunityEvent').addEventListener('click', closeEvent);
   modal.addEventListener('click', event => { if (event.target === modal) closeEvent(); });
-  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !modal.hidden) closeEvent(); });
+  document.addEventListener('keydown', event => {
+    if (modal.hidden) return;
+    if (event.key === 'Escape') {
+      closeEvent();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = [...modal.querySelectorAll('button:not([disabled]), a[href]')]
+      .filter(element => !element.hidden && element.getClientRects().length);
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
   document.getElementById('saveCommunityEvent').addEventListener('click', () => {
     if (!activeEvent) return;
     const saved = getSavedEvents();
@@ -310,7 +361,8 @@ hide_title: true
       return response.json();
     })
     .then(events => {
-      allEvents = (Array.isArray(events) ? events : [])
+      if (!Array.isArray(events)) throw new Error('Calendar service returned an unexpected response.');
+      allEvents = events
         .filter(event => event && event.title && event.date && !isOCSEvent(event))
         .map(event => {
           const category = categoryFor(event);
