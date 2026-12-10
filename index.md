@@ -12,9 +12,15 @@ hide_title: true
   <div class="ocs__container">
     <div class="ocs__card">
       <section class="home-introduction" aria-labelledby="home-title">
-        <p class="eyebrow">Safe Passage Heals · Since 2000</p>
-        <h1 id="home-title">Help a survivor take the first step to a new life.</h1>
-        <p>For 25 years, Safe Passage Heals has helped women and children escape abuse and rebuild their lives.</p>
+        <div class="home-introduction__layout">
+          <img class="home-introduction__image" src="{{ '/images/sph/Conseling.png' | relative_url }}" alt="" width="300" height="200">
+          <img class="home-introduction__image" src="{{ '/images/sph/children.png' | relative_url }}" alt="" width="300" height="200">
+          <div class="home-introduction__text">
+            <p class="eyebrow">Safe Passage Heals · Since 2000</p>
+            <h1 id="home-title">Help a survivor take the first step to a new life.</h1>
+            <p>For 25 years, Safe Passage Heals has helped women and children escape abuse and rebuild their lives.</p>
+          </div>
+        </div>
       </section>
 
       <section class="home-navigation" aria-labelledby="home-navigation-title">
