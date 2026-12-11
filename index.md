@@ -12,14 +12,18 @@ hide_title: true
   <div class="ocs__container">
     <div class="ocs__card">
       <section class="home-introduction" aria-labelledby="home-title">
-        <div class="home-introduction__layout">
-          <img class="home-introduction__image" src="{{ '/images/sph/Conseling.png' | relative_url }}" alt="" width="300" height="200">
-          <img class="home-introduction__image" src="{{ '/images/sph/children.png' | relative_url }}" alt="" width="300" height="200">
-          <div class="home-introduction__text">
-            <p class="eyebrow">Safe Passage Heals · Since 2000</p>
-            <h1 id="home-title">Help a survivor take the first step to a new life.</h1>
-            <p>For 25 years, Safe Passage Heals has helped women and children escape abuse and rebuild their lives.</p>
-          </div>
+        <img class="home-introduction__banner" src="{{ '/images/sph/sd-grads.webp' | relative_url }}" alt="">
+        <div class="home-introduction__text">
+          <p class="home-introduction__eyebrow"><span class="home-introduction__word">Did</span> <span class="home-introduction__word">you</span> <span class="home-introduction__word">know?</span></p>
+          <h1 id="home-title">
+            <span class="home-introduction__word">The</span> <span class="home-introduction__word">FBI</span>
+            <span class="home-introduction__word">ranked</span> <span class="home-introduction__word">San</span>
+            <span class="home-introduction__word">Diego</span> <span class="home-introduction__word">as</span>
+            <span class="home-introduction__word">a</span> <span class="home-introduction__word"><strong>hotspot</strong></span>
+            <span class="home-introduction__word">for</span> <span class="home-introduction__word">trafficking</span>
+            <span class="home-introduction__word">women</span> <span class="home-introduction__word">and</span>
+            <span class="home-introduction__word">children.</span>
+          </h1>
         </div>
       </section>
 
@@ -35,6 +39,22 @@ hide_title: true
           {% endfor %}
         </nav>
       </section>
+      <script>
+        (() => {
+          const section = document.querySelector('.home-navigation');
+          const revealCards = () => section.classList.add('home-navigation--revealed');
+          if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries) => {
+              if (!entries.some((entry) => entry.isIntersecting)) return;
+              observer.disconnect();
+              revealCards();
+            }, { threshold: 0.2 });
+            observer.observe(section);
+          } else {
+            revealCards();
+          }
+        })();
+      </script>
     </div>
   </div>
 </main>
