@@ -53,6 +53,9 @@ safe_passage:
     - label: Media
       url: /media/
       description: Submit a photo, video, or article for team review.
+    - label: Events
+      url: /events/
+      description: Browse our upcoming events and view their details.
     - label: Contact
       url: mailto:contact@safepassageheals.org
       description: Send a question to Safe Passage Heals.
