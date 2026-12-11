@@ -372,16 +372,17 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-card .sp-service-summa
   width: 100%
   margin: 0 0 76px
   padding: clamp(28px, 5vw, 58px)
-  border: 1px solid #443653
+  border: 1px solid var(--line)
   border-radius: 10px
-  background: #17131d
-  color: #f4effa
+  background: var(--pale)
+  color: var(--ink)
+  transition: background-color .25s ease, border-color .25s ease, color .25s ease
 
 .ocs-about-copy
   max-width: 620px
 
 .ocs-about-hero .eyebrow
-  color: #c5a5f2
+  color: var(--purple)
 
 .ocs-about-hero h1,
 .ocs-about-heading h2,
@@ -394,23 +395,23 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-card .sp-service-summa
 .ocs-about-hero h1
   max-width: 15ch
   margin-bottom: 20px
-  color: #fff
+  color: var(--ink)
 
 .ocs-about-hero h1 strong
-  color: #c5a5f2
+  color: var(--deep)
   font-weight: 600
 
 .ocs-about-hero .ocs-about-copy > p:not(.eyebrow)
   max-width: 58ch
   margin: 0 0 16px
-  color: #d7cedf
+  color: var(--muted)
   font-size: 15px
   line-height: 1.8
 
 .ocs-about-hero .ocs-about-mission
   margin-top: 24px !important
   padding-left: 18px
-  border-left: 2px solid #9a72ce
+  border-left: 2px solid var(--purple)
 
 .ocs-about-actions
   display: flex
@@ -424,26 +425,26 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-card .sp-service-summa
   align-items: center
   justify-content: center
   padding: 10px 16px
-  border: 1px solid rgba(244, 239, 250, .55)
+  border: 1px solid var(--line)
   border-radius: 4px
-  color: #f4effa
+  color: var(--ink)
   font-size: 13px
   font-weight: 600
   text-decoration: none
   transition: background-color .18s ease, border-color .18s ease
 
 .ocs-about-actions a:hover
-  border-color: #c5a5f2
-  background: rgba(197, 165, 242, .12)
+  border-color: var(--purple)
+  background: var(--lavender)
 
 .ocs-about-actions .ocs-about-action-primary
-  border-color: #c5a5f2
-  background: #c5a5f2
-  color: #24172f
+  border-color: var(--purple)
+  background: var(--purple)
+  color: var(--white)
 
 .ocs-about-actions .ocs-about-action-primary:hover
-  border-color: #d7c3ef
-  background: #d7c3ef
+  border-color: var(--deep)
+  background: var(--deep)
 
 .ocs-about-section
   margin: 0 0 88px
@@ -472,9 +473,9 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-card .sp-service-summa
   width: 100%
   aspect-ratio: 4 / 5
   padding: 6px
-  border: 1px solid #cbb9df
+  border: 1px solid var(--line)
   border-radius: 8px
-  background: #eee7f7
+  background: var(--lavender)
   box-shadow: 0 10px 24px rgba(104, 68, 161, .16)
   object-fit: cover
   object-position: center
@@ -484,11 +485,11 @@ body.safe-passage-site[data-theme="midnight"] .sp-service-card .sp-service-summa
   justify-content: space-between
   gap: 12px
   margin-top: 12px
-  color: #f4effa
+  color: var(--ink)
   font-size: 12px
 
 .ocs-about-photo figcaption span
-  color: #c0b5ce
+  color: var(--muted)
 
 .ocs-profile-grid
   display: grid
