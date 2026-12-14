@@ -3,6 +3,21 @@
   const intro = document.querySelector('.home-site-intro');
   if (!intro) return;
 
+  const sessionKey = 'safePassageHomeIntroPlayed';
+  let alreadyPlayed = false;
+  try {
+    alreadyPlayed = sessionStorage.getItem(sessionKey) === 'true';
+    if (!alreadyPlayed) sessionStorage.setItem(sessionKey, 'true');
+  } catch (error) {
+    console.error('Could not persist the Safe Passage intro state for this tab.', error);
+  }
+
+  if (alreadyPlayed) {
+    intro.remove();
+    body.classList.add('intro-finished', 'intro-already-played');
+    return;
+  }
+
   const image = intro.querySelector('img');
   const skipButton = intro.querySelector('.home-site-intro__skip');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -30,6 +45,10 @@
     intro.classList.add('is-leaving');
     window.setTimeout(revealPage, 650);
   };
+
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) finish(true);
+  });
 
   if (reducedMotion) {
     finish(true);
