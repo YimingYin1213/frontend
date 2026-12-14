@@ -22,10 +22,8 @@ hide_title: true
       <div class="community-calendar-filters" role="group" aria-label="Filter events by type">
         <button class="community-filter is-active" type="button" data-category="all" aria-pressed="true">All events</button>
         <button class="community-filter" type="button" data-category="awareness" aria-pressed="false">Awareness</button>
-        <button class="community-filter" type="button" data-category="community" aria-pressed="false">Community events</button>
         <button class="community-filter" type="button" data-category="fundraiser" aria-pressed="false">Fundraisers</button>
         <button class="community-filter" type="button" data-category="workshop" aria-pressed="false">Workshops</button>
-        <button class="community-filter" type="button" data-category="saved" aria-pressed="false">Saved <span id="savedEventCount">0</span></button>
       </div>
       <button id="clearCommunityFilters" class="community-filter-clear" type="button">Clear filters</button>
     </div>
