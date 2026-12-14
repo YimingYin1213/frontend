@@ -1,6 +1,6 @@
 ---
 layout: safe-passage
-title: About Us | Safe Passage Heals
+title: Our Events | Safe Passage Heals
 description: Learn about Safe Passage Heals, its history, mission, and leadership.
 permalink: /events/
 safe_passage: true
@@ -27,5 +27,13 @@ hide_title: true
         <h3>Scars Unseen</h3>
       </div>
       <p>Meredith is a Telly and Davey Award-winning director, producer, documentarian, and founder of She TV Media — a female-led production company amplifying untold stories through bold, cinematic storytelling.</p>
+    </article>
+    <article class="ocs-founder-note">
+      <img src="{{ '/images/sph/inspired-SP-25-on-the-stage-thumbnail.jpg' | relative_url }}" alt="25th Anniversary" loading="lazy" decoding="async">
+      <div>
+        <p class="ocs-profile-role">November 15, 2025</p>
+        <h3>25th Anniversary Gala</h3>
+      </div>
+      <p>25 years of triumph, celebrated November 15, 2025.</p>
     </article>
   </section>
