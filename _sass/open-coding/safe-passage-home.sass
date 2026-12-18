@@ -1924,13 +1924,14 @@ body.safe-passage-landing.intro-already-played main.safe-passage-home
   position: relative
   isolation: isolate
   display: flex
-  min-height: clamp(340px, 42vw, 560px)
-  align-items: center
+  min-height: clamp(820px, 65vw, 1040px)
+  flex-direction: column
+  justify-content: space-between
   max-width: none
   margin: calc(-1 * clamp(24px, 4vw, 52px)) calc(-1 * clamp(24px, 4vw, 52px)) clamp(24px, 4vw, 52px)
   padding: clamp(36px, 7vw, 88px)
   overflow: hidden
-  border-radius: 23px 23px 0 0
+  border-radius: 23px
   background: #100d15
 
 .safe-passage-home .home-introduction::before
@@ -2032,12 +2033,11 @@ body.safe-passage-landing.intro-already-played .home-introduction h1 .home-intro
     transform: translateY(0)
 
 .safe-passage-home .home-navigation
-  padding-top: 26px
-  border-top: 1px solid var(--line)
+  margin-top: clamp(48px, 7vw, 80px)
 
 .safe-passage-home .home-navigation > h2
-  margin: 0 0 18px
-  color: var(--ink)
+  margin: 0 0 16px
+  color: #fff
   font: 700 clamp(21px, 2vw, 28px)/1.25 var(--serif)
 
 .safe-passage-home .home-navigation--revealed .ocs__grid--card > .ocs__grid-cell
@@ -2075,34 +2075,44 @@ body.safe-passage-landing.intro-already-played .home-introduction h1 .home-intro
   min-width: 0
   min-height: 148px
   flex-direction: column
-  color: var(--ink)
+  border-color: rgba(255, 255, 255, .34)
+  background: transparent
+  box-shadow: none
+  color: #fff
   text-decoration: none
   overflow-wrap: anywhere
 
 .safe-passage-home .home-navigation .ocs__grid--card > .ocs__grid-cell:hover
-  color: var(--ink)
+  border-color: rgba(255, 255, 255, .72)
+  background: rgba(255, 255, 255, .1)
+  box-shadow: none
+  color: #fff
 
 .safe-passage-home .home-navigation .ocs__grid--card > .ocs__grid-cell:focus-visible
-  outline: 3px solid var(--purple)
+  outline: 3px solid #e3c2ff
   outline-offset: 3px
 
 .safe-passage-home .home-navigation .ocs__grid--card h3
+  display: flex
+  align-items: baseline
+  gap: 8px
   margin: 0 0 8px
-  color: var(--ink)
+  color: #fff
   font: 700 17px/1.3 var(--serif)
+
+.safe-passage-home .home-navigation .ocs__grid--card h3 span:first-child
+  min-width: 0
+
+.safe-passage-home .home-navigation .ocs__grid--card h3 span:last-child
+  flex: 0 0 auto
+  color: #e3c2ff
+  font: 700 16px/1 var(--sans)
 
 .safe-passage-home .home-navigation .ocs__grid--card p
   margin: 0
-  color: var(--muted)
+  color: rgba(255, 255, 255, .86)
   font-size: 13px
   line-height: 1.5
-
-.safe-passage-home .home-navigation .ocs__grid--card > .ocs__grid-cell > span:last-child
-  margin-top: auto
-  padding-top: 10px
-  color: var(--purple)
-  font-size: 16px
-  font-weight: 700
 
 body.safe-passage-site[data-theme="midnight"] .safe-passage-home > .ocs__container > .ocs__card
   border-color: var(--line)
@@ -2130,8 +2140,14 @@ body.safe-passage-site[data-theme="midnight"] .safe-passage-home > .ocs__contain
   .safe-passage-home .home-introduction h1
     font-size: clamp(34px, 9vw, 48px)
 
+  .safe-passage-home .home-introduction
+    min-height: 0
+
   .safe-passage-home .home-navigation .ocs__grid--card > .ocs__grid-cell
     min-height: 136px
+
+  .safe-passage-home .home-navigation
+    margin-top: 48px
 
 @media (prefers-reduced-motion: reduce)
   .safe-passage-landing .home-site-intro

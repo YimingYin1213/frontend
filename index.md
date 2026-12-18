@@ -25,19 +25,18 @@ hide_title: true
             <span class="home-introduction__word">children.</span>
           </h1>
         </div>
-      </section>
 
-      <section class="home-navigation" aria-labelledby="home-navigation-title">
-        <h2 id="home-navigation-title">Explore Safe Passage Heals</h2>
-        <nav class="ocs__grid ocs__grid--card cols-3" aria-label="Explore Safe Passage Heals">
-          {% for item in site.safe_passage.navigation %}
-          <a class="ocs__grid-cell" href="{% if item.url contains '://' or item.url contains 'mailto:' or item.url contains 'tel:' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
-            <h3>{{ item.label | escape }}</h3>
-            <p>{{ item.description | escape }}</p>
-            <span aria-hidden="true">→</span>
-          </a>
-          {% endfor %}
-        </nav>
+        <section class="home-navigation" aria-labelledby="home-navigation-title">
+          <h2 id="home-navigation-title">Explore Safe Passage Heals</h2>
+          <nav class="ocs__grid ocs__grid--card cols-3" aria-label="Explore Safe Passage Heals">
+            {% for item in site.safe_passage.navigation %}
+            <a class="ocs__grid-cell" href="{% if item.url contains '://' or item.url contains 'mailto:' or item.url contains 'tel:' %}{{ item.url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"{% if item.url contains '://' %} target="_blank" rel="noopener noreferrer"{% endif %}>
+              <h3><span>{{ item.label | escape }}</span><span aria-hidden="true">→</span></h3>
+              <p>{{ item.description | escape }}</p>
+            </a>
+            {% endfor %}
+          </nav>
+        </section>
       </section>
       <script>
         (() => {
